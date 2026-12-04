@@ -56,7 +56,7 @@ const PLATFORM_CONFIG: Record<
 > = {
   claude: {
     label: "Claude",
-    workspace: "Cowork",
+    workspace: "Claude",
     pageTitle: "Claude Pre-Work | The Agency AI Install",
     description: PAGE_DESCRIPTION,
     ogImage: "/og/ai-install-claude-prework.png",
@@ -65,12 +65,12 @@ const PLATFORM_CONFIG: Record<
     downloadLabel: "Download Claude",
     officialGuideUrl:
       "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork",
-    officialGuideLabel: "Official Cowork guide",
+    officialGuideLabel: "Official Claude guide",
     alternatePath: "/aiinstall/prework/codex",
     alternateLabel: "Using Codex instead?",
     requirements: (
       <>
-        Before you begin: Cowork requires a Claude <strong>Pro, Max, Team, or Enterprise</strong>
+        Before you begin: working in a folder on your computer requires a Claude <strong>Pro, Max, Team, or Enterprise</strong>
         {" "}subscription, billed by Anthropic (roughly $20 and up per month, {PRICE_NOTE}). If
         you can sign in on the desktop app, you are set.
       </>
@@ -86,8 +86,9 @@ const PLATFORM_CONFIG: Record<
         copy: (
           <>
             In Documents, create a new folder named <strong>MY BIZ BRAIN</strong>. One folder, this
-            name, so the room moves together. Then start a <strong>Cowork</strong> task in the
-            Claude app, connect <strong>Documents &gt; MY BIZ BRAIN</strong>, and allow access.
+            name, so the room moves together. Then open the Claude app, give Claude access to{" "}
+            <strong>Documents &gt; MY BIZ BRAIN</strong>, and allow it. If your app still shows
+            separate Chat and Cowork options, choose Cowork.
           </>
         ),
       },
@@ -115,7 +116,7 @@ const PLATFORM_CONFIG: Record<
       </>
     ),
     connectedPrompt:
-      "Use AgencyBrain to run the AI Install readiness step. I am using Claude Cowork.",
+      "Use AgencyBrain to run the AI Install readiness step. I am using Claude.",
     pluginPrompt: "/ai-install:ready",
     readinessItems: [
       {
@@ -130,7 +131,7 @@ const PLATFORM_CONFIG: Record<
       },
       {
         id: "folder",
-        title: "Cowork can open my MY BIZ BRAIN folder.",
+        title: "Claude can open my MY BIZ BRAIN folder.",
         copy: "I connected the folder inside Documents and allowed access.",
       },
       {

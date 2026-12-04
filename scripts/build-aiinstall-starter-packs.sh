@@ -65,3 +65,52 @@ fi
 
 unzip -p "$claude_pack" "README-START-HERE.md" | grep -Fq "/aiinstall/ready"
 unzip -p "$codex_pack" "README-START-HERE.md" | grep -Fq "/aiinstall/ready"
+
+# Portal packs. The gated portal serves a fuller starter pack than the public
+# pre-work pages: the same starter files plus the five report skills and their
+# installer. Sources: starter-pack/common, starter-pack/portal/<track>, and
+# v2/report-skills. Output goes to portal-assets, which
+# `sync:aiinstall-portal-assets` uploads to the private bucket.
+skills_root="$repo_root/resources/aiinstall/v2/report-skills"
+portal_root="$repo_root/resources/aiinstall/portal-assets"
+
+build_portal_pack() {
+  local track="$1"
+  local starter="$2"
+  local other_starter="$3"
+  local stage="$pack_tmp/portal-$track"
+  local output="$portal_root/$track/ai-install-$track-starter-pack.zip"
+
+  mkdir -p "$stage" "$portal_root/$track"
+  cp -R "$source_root/common/." "$stage/"
+  cp -R "$skills_root/." "$stage/"
+  cp -R "$source_root/portal/$track/." "$stage/"
+  find "$stage" -name ".DS_Store" -delete
+  rm -f "$output"
+  (
+    cd "$stage"
+    zip -X -q -r "$output" .
+  )
+
+  unzip -Z1 "$output" "$starter" >/dev/null
+  unzip -Z1 "$output" "STANDARD-SKILLS/manifest.json" >/dev/null
+  unzip -Z1 "$output" "install-standard-skills.py" >/dev/null
+  if unzip -Z1 "$output" "$other_starter" >/dev/null 2>&1; then
+    echo "$track portal starter pack must not contain $other_starter" >&2
+    exit 1
+  fi
+  unzip -p "$output" "README-START-HERE.md" | grep -Fq "/aiinstall/ready"
+  unzip -p "$output" "README-START-HERE.md" | grep -Fq "/aiinstall/prework/$track"
+
+  # Cowork is no longer a separate place in Claude. The only allowed mention
+  # is the one fallback line for accounts that still show the old options.
+  local hits
+  hits="$(unzip -p "$output" '*.md' | grep -i "cowork" | grep -Fvc "still shows separate Chat and Cowork options" || true)"
+  if [ "$hits" != "0" ]; then
+    echo "$track portal starter pack still names Cowork as the app ($hits lines)" >&2
+    exit 1
+  fi
+}
+
+build_portal_pack "claude" "CLAUDE-STARTER.md" "AGENTS-STARTER.md"
+build_portal_pack "codex" "AGENTS-STARTER.md" "CLAUDE-STARTER.md"

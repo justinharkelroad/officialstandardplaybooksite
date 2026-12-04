@@ -9,7 +9,7 @@
  *   v2/report-skills/**       copied verbatim
  *   starter-pack/{common,claude,codex}
  *
- * Output (outDir, default dist-aiinstall-v2): a Claude (Cowork) plugin and an
+ * Output (outDir, default dist-aiinstall-v2): a Claude plugin and an
  * OpenAI Codex plugin, workspace starter folders, report skills, and zips.
  */
 import { createHash } from "node:crypto";
@@ -36,7 +36,7 @@ export const REQUIRED_FRONTMATTER = ["name", "title", "description", "stage", "c
 
 export const TOKENS: Record<Platform, Record<string, string>> = {
   claude: {
-    APP_NAME: "Cowork",
+    APP_NAME: "Claude",
     MASTER_FILE: "CLAUDE.md",
     STARTER_FILE: "CLAUDE-STARTER.md",
     SKILLS_DIR: ".claude/skills",

@@ -359,7 +359,7 @@ export function renderAiInstallPurchaseEmail(
               <td style="padding:28px 24px;border-top:1px solid #d6d3cd;font-size:16px;line-height:1.6;">
                 <p style="margin:0 0 14px;color:#2997ff;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;">${escapeHtml(finishHeading)}</p>
                 <p style="margin:0 0 16px;">Complete all six readiness checks on your pre-work page. The four numbered cards near the top are setup steps, not the final checklist.</p>
-                <p style="margin:0 0 16px;"><strong>A screenshot is required.</strong> After all six checks are complete, take one screenshot showing your MY BIZ BRAIN folder open in Cowork or Codex with READY.txt visible. Submit it through the confirmation form; do not email it unless Mary asks you to.</p>
+                <p style="margin:0 0 16px;"><strong>A screenshot is required.</strong> After all six checks are complete, take one screenshot showing your MY BIZ BRAIN folder open in Claude or Codex with READY.txt visible. Submit it through the confirmation form; do not email it unless Mary asks you to.</p>
                 ${readyButton}
                 <p style="margin:0 0 16px;"><strong>All purchases are nonrefundable. Your seat may be transferred to another person before ${escapeHtml(deadlineRef)}. If your pre-work is incomplete by ${escapeHtml(deadlineRef)}, your registration moves to a future workshop.</strong></p>
                 <p style="margin:0;">${escapeHtml(seatPolicy)}</p>
