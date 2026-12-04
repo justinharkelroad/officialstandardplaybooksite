@@ -83,16 +83,15 @@ const PLATFORM_RESOURCES = {
     plugin: {
       id: "codex-plugin",
       title: "AI Install Plugin for Codex",
-      detail: "Only if you cannot connect AgencyBrain. Follow the README inside to install it.",
+      detail: "If you cannot connect AgencyBrain, unzip this file and install its project skills using the Codex pre-work checklist.",
       kind: "ZIP",
     },
   },
 } as const;
 
 /**
- * The plugin is the fallback for owners who cannot connect AgencyBrain. It is
- * listed only once the cohort settings turn the v2 portal on, so the first
- * cohort's alumni keep seeing exactly what they were given.
+ * Codex pre-work already points to its plugin fallback. Keep that download
+ * available independently of the cohort switch for the new guides and receipts.
  */
 export function getAiInstallPortalResourcePlan(
   platform: AiInstallResourcePlatform,
@@ -113,7 +112,9 @@ export function getAiInstallPortalResourcePlan(
     ...platforms.map((name) => PLATFORM_RESOURCES[name].skills),
   ];
 
-  const plugin = options.showV2 ? platforms.map((name) => PLATFORM_RESOURCES[name].plugin) : [];
+  const plugin = platforms
+    .filter((name) => name === "codex" || options.showV2)
+    .map((name) => PLATFORM_RESOURCES[name].plugin);
 
   return {
     prework: [...prework],

@@ -29,14 +29,18 @@ test("both-platform access receives two distinct start packs and two Day 2 libra
 
   assert.deepEqual(both.prework.map((resource) => resource.id), ["claude-prework", "codex-prework"]);
   assert.deepEqual(both.dayTwo.map((resource) => resource.id), ["day-2-guide", "claude-skills", "codex-skills"]);
-  assert.equal(both.resourceCount, 7);
+  assert.equal(both.resourceCount, 8);
 });
 
-test("the first cohort's portal is unchanged while the v2 portal is off", () => {
+test("the Codex fallback is available to assigned buyers while the v2 portal is off", () => {
+  const codex = getAiInstallPortalResourcePlan("codex", { showV2: false });
+  const claude = getAiInstallPortalResourcePlan("claude", { showV2: false });
   const both = getAiInstallPortalResourcePlan("both", { showV2: false });
 
-  assert.deepEqual(both.plugin, []);
-  assert.equal(both.resourceCount, 7);
+  assert.deepEqual(codex.plugin.map((resource) => resource.id), ["codex-plugin"]);
+  assert.deepEqual(claude.plugin, []);
+  assert.deepEqual(both.plugin.map((resource) => resource.id), ["codex-plugin"]);
+  assert.equal(both.resourceCount, 8);
 });
 
 test("the v2 portal adds only the plugin for the member's own platform", () => {

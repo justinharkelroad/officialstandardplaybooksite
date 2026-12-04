@@ -338,10 +338,14 @@ export function renderAiInstallPurchaseEmail(
                 ${preworkButtons}
                 <p style="margin:20px 0 10px;">The short version:</p>
                 <ul style="margin:0 0 18px;padding-left:22px;">
-                  <li style="margin:0 0 8px;">Get your subscription live and the desktop app installed for ${
-      escapeHtml(toolLabel)
+                  <li style="margin:0 0 8px;">${
+      purchase.toolChoice === "claude"
+        ? `Get your subscription live and the desktop app installed for ${escapeHtml(toolLabel)}`
+        : `Install the desktop app for ${escapeHtml(toolLabel)} and sign in with the account you will use for the workshop`
     }.</li>
-                  <li style="margin:0 0 8px;">Create one folder called <strong>MY BIZ BRAIN</strong> and open it in the app.</li>
+                  <li style="margin:0 0 8px;">Create one folder called <strong>MY BIZ BRAIN</strong> and open it in the app.${
+      purchase.toolChoice === "codex" ? " In Codex, choose Work in, then This computer." : ""
+    }</li>
                   <li style="margin:0 0 8px;">Connect AgencyBrain from AgencyBrain Settings, then connect your calendar and email in the app. If you cannot connect AgencyBrain, your pre-work page shows the plugin route.</li>
                   <li style="margin:0 0 8px;">Add 5 to 10 real writing samples, your team roster, active projects, agency basics, and the tools you pay for.</li>
                   <li style="margin:0 0 8px;">Run the readiness step from your pre-work page. It checks your folder and creates READY.txt.</li>
