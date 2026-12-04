@@ -150,7 +150,7 @@ test("fixture builds both platforms with manifests in the right place", () => {
 
   // Operating rules are appended under a horizontal rule, with tokens resolved.
   assert.match(command, /\n---\n\n## Operating rules/);
-  assert.ok(command.includes("Connect the folder in Cowork."));
+  assert.ok(command.includes("Connect the folder in Claude."));
 
   // Starters: platform file present, other absent, v1 README excluded.
   const cs = join(out, "claude", "starter");
@@ -213,7 +213,7 @@ test("token substitution yields CLAUDE.md for Claude and AGENTS.md for Codex fro
   buildPlugins(src, out);
   const claude = readFileSync(join(out, "claude", "ai-install", "commands", "alpha-step.md"), "utf8");
   const codex = readFileSync(join(out, "codex", "ai-install", "skills", "alpha-step", "SKILL.md"), "utf8");
-  assert.ok(claude.includes("Read `CLAUDE.md` and `CLAUDE-STARTER.md` in Cowork. Skills live in `.claude/skills` for claude."));
+  assert.ok(claude.includes("Read `CLAUDE.md` and `CLAUDE-STARTER.md` in Claude. Skills live in `.claude/skills` for claude."));
   assert.ok(codex.includes("Read `AGENTS.md` and `AGENTS-STARTER.md` in Codex. Skills live in `.agents/skills` for codex."));
   assert.equal(substituteTokens("{{MASTER_FILE}}", "claude"), "CLAUDE.md");
   assert.equal(substituteTokens("{{MASTER_FILE}}", "codex"), "AGENTS.md");

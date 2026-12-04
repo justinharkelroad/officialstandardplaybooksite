@@ -4,7 +4,7 @@ Five local skills that turn common insurance-agency report exports into branded 
 
 Pack version: **1.2.0**
 
-The skills work inside your `MY BIZ BRAIN` project in Codex or Claude/Cowork. Your source reports remain on your computer. The pack does not upload reports, contact customers, change policies, or update carrier systems.
+The skills work inside your `MY BIZ BRAIN` project in Codex or Claude. Your source reports remain on your computer. The pack does not upload reports, contact customers, change policies, or update carrier systems.
 
 ## What is included
 
@@ -16,7 +16,7 @@ The skills work inside your `MY BIZ BRAIN` project in Codex or Claude/Cowork. Yo
 
 ## Install the pack once
 
-1. Open `MY BIZ BRAIN` in Codex or Claude/Cowork.
+1. Open `MY BIZ BRAIN` in Codex or Claude.
 2. Ask the app: **Read `INSTALL-STANDARD-SKILLS.md` and complete the installation for this platform.**
 3. Wait for `SKILLS-INSTALLED.md` to appear.
 4. Confirm the receipt says `5/5 skills passed`.
@@ -28,7 +28,7 @@ The installer places project-local copies in `.agents/skills` for Codex or `.cla
 
 1. Export the relevant report from the carrier or agency system.
 2. Leave the export where it already lives, such as Downloads, Documents, or a report folder. Do not copy raw report dumps into `MY BIZ BRAIN`.
-3. Open `MY BIZ BRAIN` in Codex or Cowork.
+3. Open `MY BIZ BRAIN` in Codex or Claude.
 4. Attach the report or point the app to its local file path.
 5. Ask for the outcome you want in ordinary language.
 6. Open `OWNER-REPORT.html` first, then use `ACTION-LIST.xlsx` as the working file. Review everything before anyone acts on it.

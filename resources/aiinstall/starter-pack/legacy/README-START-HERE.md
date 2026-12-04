@@ -14,7 +14,7 @@ Do not rename or fill in your selected starter file during pre-work. It becomes 
 1. Create `MY BIZ BRAIN` on your computer if you have not already.
 2. Copy this pack into it, keeping the `memory` and `current-projects` folders intact.
 3. Add your gathered materials. A `gathered-materials` folder is fine. Use actual files for writing samples, team, projects, and agency facts. For paid tools, make one simple list; screenshots are not needed.
-4. Open `MY BIZ BRAIN` in Cowork or Codex once and make sure the files appear.
+4. Open `MY BIZ BRAIN` in Claude or Codex once and make sure the files appear.
 
 These are the four starter-pack setup steps, not the full readiness checklist. Continue on the correct pre-work page and complete all six checks under **Final check**:
 
