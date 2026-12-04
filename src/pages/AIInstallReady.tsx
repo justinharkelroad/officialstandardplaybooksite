@@ -263,7 +263,7 @@ export default function AIInstallReady() {
                 <p className="air-hint">
                   {file
                     ? file.name
-                    : "Show MY BIZ BRAIN open in Cowork or Codex with READY.txt visible. PNG, JPG, WEBP or HEIC; up to 10 MB."}
+                    : "Show MY BIZ BRAIN open in Claude or Codex with READY.txt visible. PNG, JPG, WEBP or HEIC; up to 10 MB."}
                 </p>
               </div>
 

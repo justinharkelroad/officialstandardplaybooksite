@@ -82,7 +82,7 @@ export const seoConfig: Record<string, SEOConfig> = {
   '/aiinstall/prework/claude': {
     title: 'Claude Pre-Work | The Agency AI Install',
     description: 'Get your computer ready for the workshop. You will install the app, create one folder, load it with your raw material, and prove it works. Do this early in the week, not the night before.',
-    keywords: ['AI Install pre-work', 'Claude Cowork', 'MY BIZ BRAIN', 'workshop setup'],
+    keywords: ['AI Install pre-work', 'Claude', 'MY BIZ BRAIN', 'workshop setup'],
     ogImage: 'https://standardplaybook.com/og/ai-install-claude-prework.png',
     canonical: 'https://standardplaybook.com/aiinstall/prework/claude',
     type: 'website',

@@ -100,7 +100,7 @@ const TRACKS: Track[] = [
       'AI Tips & Tricks, ChatGPT, NotebookLM, Lovable',
       'Prompting 101, the role-first framework',
       'NotebookLM as a 24/7 internal trainer',
-      'Build Your AI Brain, the 8-phase Cowork setup guide for owners',
+      'Build Your AI Brain, the 8-phase Claude setup guide for owners',
     ],
   },
   {
