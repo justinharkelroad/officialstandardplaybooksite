@@ -146,7 +146,11 @@ test("fixture builds both platforms with manifests in the right place", () => {
     assert.ok(readme.includes("Alpha step") && readme.includes("Beta step"));
   }
   assert.ok(readFileSync(join(claude, "README.md"), "utf8").includes("/ai-install:alpha-step"));
-  assert.ok(readFileSync(join(codex, "README.md"), "utf8").includes("$alpha-step"));
+  const codexReadme = readFileSync(join(codex, "README.md"), "utf8");
+  assert.ok(codexReadme.includes("$alpha-step"));
+  assert.match(codexReadme, /This computer/);
+  assert.match(codexReadme, /copy each complete skill folder into \`\.agents\/skills\`/i);
+  assert.match(codexReadme, /same-named skill has different files/);
 
   // Operating rules are appended under a horizontal rule, with tokens resolved.
   assert.match(command, /\n---\n\n## Operating rules/);

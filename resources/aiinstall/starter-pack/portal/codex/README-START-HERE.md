@@ -10,10 +10,12 @@ Welcome. This pack gives your brain a head start so build time is build time.
    - `current-projects/_project-template.md` goes in a `current-projects` folder
    - `working-preferences-STARTER.md` and `AGENTS-STARTER.md` sit at the root
    - `STANDARD-SKILLS`, `INSTALL-STANDARD-SKILLS.md`, and `install-standard-skills.py` also sit at the root
-3. Add your gathered materials. A `gathered-materials` folder inside `MY BIZ BRAIN` is fine. Put your writing samples, team roster, project list, and agency facts there. For tools, create one simple Word, text, or Markdown list naming each paid tool and what you use it for. Screenshots are not needed.
-4. Open `MY BIZ BRAIN` in Codex, make sure the starter-pack files appear, then tell Codex: **Read `INSTALL-STANDARD-SKILLS.md` and complete the installation for Codex.** Wait for `SKILLS-INSTALLED.md` to say `5/5 skills passed`.
+3. Add your gathered materials. A `gathered-materials` folder inside `MY BIZ BRAIN` is fine. Put your writing samples, team roster, project list, and agency facts there. Remove client identifiers from writing samples. For tools, create one simple Word, text, or Markdown list naming each paid tool and what you use it for.
+4. Open the ChatGPT desktop app and choose **Codex** from the ChatGPT menu. Under **Work in**, choose **This computer**. Open `MY BIZ BRAIN`, allow access, and make sure the starter files appear.
 
-These are the four starter-pack setup steps. They are not the full readiness checklist. Return to the [Codex pre-work page](https://standardplaybook.com/aiinstall/prework/codex), run the readiness step, and complete all six checks under **Final check**.
+The five report skills are available for report analysis during the workshop. To install them, read `INSTALL-STANDARD-SKILLS.md`. If you already installed them, run the installer with `--verify`, confirm the `5/5 skills passed` receipt, and check that typing `$agency-` in a fresh Codex chat shows the five report skills.
+
+After the four setup steps, return to the [Codex pre-work page](https://standardplaybook.com/aiinstall/prework/codex). Run the AgencyBrain readiness prompt or select the installed `$ready` skill in a fresh Codex chat. Complete all six items under **Final check**.
 
 ## Required final screenshot
 
@@ -31,13 +33,13 @@ After all six checks are complete, take one screenshot showing `MY BIZ BRAIN` op
 
 | File | What it is |
 |---|---|
-| `AGENTS-STARTER.md` | The skeleton of your Codex master instruction file. Becomes `AGENTS.md` in Phase 7. |
+| `AGENTS-STARTER.md` | The workshop template. During the memory step, Codex uses it to build the root `AGENTS.md` that it reads as standing project instructions. |
 | `working-preferences-STARTER.md` | Your rules of engagement, with the four safety rules pre-written. Customized in Phase 3. |
 | `memory/glossary.md` | About 30 insurance terms, pre-loaded. You cut, correct, and add in Phase 7. |
 | `current-projects/_project-template.md` | The shape of a project file. Phase 6 builds your real ones from it. |
 | `STANDARD-SKILLS/` | Five local agency-report skills plus their shared analyzer. |
 | `INSTALL-STANDARD-SKILLS.md` | The one-time installation instruction for Codex. |
-| `install-standard-skills.py` | The local installer and 5/5 validation receipt builder. |
+| `install-standard-skills.py` | The local installer and verification tool for the five report skills. |
 | `STANDARD-AGENCY-INTELLIGENCE-GUIDE.md` | What each skill does, the reports it uses, and copy-paste starter requests. |
 
 See you in the room.

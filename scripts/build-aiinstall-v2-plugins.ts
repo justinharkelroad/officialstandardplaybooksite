@@ -354,10 +354,18 @@ function renderReadme(phases: Phase[], platform: Platform): string {
   const app = TOKENS[platform].APP_NAME;
   const master = TOKENS[platform].MASTER_FILE;
   const lines = phases.map((p) => `- \`${invoke(p.name)}\`: ${p.title}`);
-  const how =
+  const setup =
     platform === "claude"
-      ? `Open ${app}, connect your \`MY BIZ BRAIN\` folder, and type a command in a fresh conversation.`
-      : `Open ${app}, connect your \`MY BIZ BRAIN\` folder, and mention a skill by name in a fresh conversation.`;
+      ? [`Open ${app}, connect your \`MY BIZ BRAIN\` folder, and type a command in a fresh conversation.`]
+      : [
+        "1. Extract the ZIP. In the ChatGPT desktop app choose **Codex**, then **Work in > This computer**. Open your `MY BIZ BRAIN` folder.",
+        "2. Use the prompt below and replace `[EXTRACTED AI-INSTALL FOLDER]` with the path to the extracted `ai-install` folder.",
+        "",
+        "> Install the workshop skills in this project. Read the skill folders under `[EXTRACTED AI-INSTALL FOLDER]/skills`. Copy each complete skill folder into `.agents/skills` in my open `MY BIZ BRAIN` folder. Keep every existing skill and stop if a same-named skill has different files. Show me what you installed and anything you skipped.",
+        "",
+        "3. Start a fresh Codex chat with the same folder open. Type `$ready` and select the `ready` skill when it appears. If it is missing, confirm that `MY BIZ BRAIN/.agents/skills/ready/SKILL.md` exists and restart the desktop app.",
+        "4. Follow the [Codex pre-work checklist](https://standardplaybook.com/aiinstall/prework/codex). Copy in the Codex starter pack and gather the workshop material before running `$ready`. Complete all six checks and submit one screenshot of `MY BIZ BRAIN` open in Codex with `READY.txt` visible through the [confirmation form](https://standardplaybook.com/aiinstall/ready).",
+      ];
   return [
     "# AI Install",
     "",
@@ -365,7 +373,7 @@ function renderReadme(phases: Phase[], platform: Platform): string {
     "",
     "## How to use it",
     "",
-    how,
+    ...setup,
     "",
     "## Commands",
     "",

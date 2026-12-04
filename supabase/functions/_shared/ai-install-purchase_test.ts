@@ -196,6 +196,11 @@ Deno.test("renders the functional email with the correct branch and escaped buye
     "Email should use the canonical workshop folder name",
   );
   assert(
+    email.html.includes("In Codex, choose Work in, then This computer.") &&
+      !email.html.includes("Get your subscription live"),
+    "Codex pre-work should point to the local desktop setup without requiring a paid subscription",
+  );
+  assert(
     email.html.includes(
       "All purchases are nonrefundable. Your seat may be transferred to another person before August 24. If your pre-work is incomplete by August 24, your registration moves to a future workshop.",
     ),

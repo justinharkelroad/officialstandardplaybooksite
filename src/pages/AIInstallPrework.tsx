@@ -162,16 +162,18 @@ const PLATFORM_CONFIG: Record<
     starterPackUrl: "/aiinstall/ai-install-codex-starter-pack.zip",
     downloadUrl: "https://chatgpt.com/download/",
     downloadLabel: "Download ChatGPT",
-    officialGuideUrl: "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
+    officialGuideUrl: "https://learn.chatgpt.com/docs/environments/modes",
     officialGuideLabel: "Official Codex guide",
     alternatePath: "/aiinstall/prework/claude",
     alternateLabel: "Using Claude instead?",
     requirements: (
       <>
-        Before you begin: Codex requires a ChatGPT plan that includes it, billed by OpenAI (
-        {PRICE_NOTE}). A free account will not run what we build on day two. If you are unsure your
-        plan includes Codex, open the app and check well before your pre-work deadline. If you
-        cannot see Codex, upgrade your plan.
+        Codex is included on ChatGPT plans, including Free and Go.{" "}
+        <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">
+          Usage limits vary by plan.
+        </a>{" "}
+        Sign in and run the readiness step before your pre-work deadline to confirm you can use
+        Codex with your workshop account.
       </>
     ),
     setupSteps: [
@@ -184,10 +186,10 @@ const PLATFORM_CONFIG: Record<
         title: "Create your folder and open it.",
         copy: (
           <>
-            In Documents, create a new folder named <strong>MY BIZ BRAIN</strong>. One folder, this
-            name, so the room moves together. Then open ChatGPT, use the menu in the top left to
-            select <strong>Codex</strong>, choose <strong>Documents &gt; MY BIZ BRAIN</strong>, and
-            allow access.
+            In Documents, create <strong>MY BIZ BRAIN</strong>. In the ChatGPT desktop app,
+            select <strong>Codex</strong> from the ChatGPT menu. Under <strong>Work in</strong>,
+            choose <strong>This computer</strong>, select <strong>Documents &gt; MY BIZ BRAIN</strong>,
+            and allow access.
           </>
         ),
       },
@@ -210,17 +212,21 @@ const PLATFORM_CONFIG: Record<
     ],
     pluginInstall: (
       <>
-        Open the plugin file&apos;s README and follow its install steps for Codex. Once installed,
-        you start a step by typing its name with a dollar sign in front.
+        Unzip the download. In Codex, ask it to copy the folders inside the extracted{" "}
+        <code>ai-install/skills</code> folder into <code>MY BIZ BRAIN/.agents/skills</code>. Give
+        Codex the extracted folder&apos;s path and ask it to preserve any existing skills. Open a
+        fresh chat in <strong>MY BIZ BRAIN</strong> and type <code>$ready</code>. Select the{" "}
+        <code>ready</code> skill when it appears. Run it after copying the starter files below.
       </>
     ),
-    connectedPrompt: "Use AgencyBrain to run the AI Install readiness step. I am using Codex.",
-    pluginPrompt: "$ready",
+    connectedPrompt:
+      "Use AgencyBrain to run the AI Install readiness step. I am using Codex. Create READY.txt only after every item in the readiness step is OK.",
+    pluginPrompt: "$ready Create READY.txt only after every item in the readiness step is OK.",
     readinessItems: [
       {
         id: "plan",
-        title: "My account and plan are active.",
-        copy: "I can sign in, and my plan includes Codex.",
+        title: "I can use Codex with my workshop account.",
+        copy: "I signed in to the ChatGPT desktop app and can start a local Codex chat.",
       },
       {
         id: "app",
@@ -230,13 +236,13 @@ const PLATFORM_CONFIG: Record<
       {
         id: "folder",
         title: "Codex can open my MY BIZ BRAIN folder.",
-        copy: "I selected the folder inside Documents and allowed access.",
+        copy: "I selected This computer, opened MY BIZ BRAIN, and allowed access.",
       },
       {
         id: "connected",
         title: "My tools are connected.",
         copy:
-          "AgencyBrain is connected, or the AI Install plugin is installed. My calendar and email are connected.",
+          "AgencyBrain is connected, or Codex shows the installed readiness skill when I type $ready. My calendar and email are connected.",
       },
       {
         id: "context",

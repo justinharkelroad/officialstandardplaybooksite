@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import filecmp
 import json
 import shutil
 import subprocess
@@ -31,11 +32,45 @@ def validate_skill(path: Path, expected_name: str) -> None:
         raise ValueError(f"Invalid frontmatter in {skill_file}")
 
 
+def verify_installation(
+    workspace: Path,
+    platform: str,
+    destination: Path,
+    version: str,
+    install_plan: list[tuple[Path, Path, str]],
+    receipt: Path,
+) -> None:
+    skill_count = len(install_plan) - 1
+    expected_receipt = {
+        f"- Platform: {platform.title()}",
+        f"- Pack version: {version}",
+        f"- Project destination: {destination.relative_to(workspace)}",
+        f"- Validation: {skill_count}/{skill_count} skills passed",
+        *(f"- {name}: installed and validated" for _, _, name in install_plan[:-1]),
+    }
+    if not receipt.is_file() or not expected_receipt.issubset(receipt.read_text(encoding="utf-8").splitlines()):
+        raise ValueError("The installation receipt is missing or belongs to a different pack or platform.")
+
+    for source_dir, installed_dir, _ in install_plan:
+        for source_file in source_dir.rglob("*"):
+            if not source_file.is_file() or "__pycache__" in source_file.parts:
+                continue
+            installed_file = installed_dir / source_file.relative_to(source_dir)
+            if not installed_file.is_file() or not filecmp.cmp(source_file, installed_file, shallow=False):
+                raise ValueError(f"Installed file is missing or differs from the pack: {installed_file.relative_to(workspace)}")
+
+    shared_dir = install_plan[-1][1]
+    subprocess.run([sys.executable, "-B", str(shared_dir / "report_core.py"), "--self-test"], check=True)
+    print(f"Verified existing {platform} installation: {skill_count}/{skill_count} skills passed.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Install Standard Agency Intelligence skills locally.")
     parser.add_argument("--workspace", default=".", help="MY BIZ BRAIN folder. Defaults to the current folder.")
     parser.add_argument("--platform", choices=["codex", "claude"])
-    parser.add_argument("--replace", action="store_true", help="Back up and replace a previous Standard skill installation.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--replace", action="store_true", help="Back up and replace a previous Standard skill installation.")
+    mode.add_argument("--verify", action="store_true", help="Verify the installed pack and receipt without installing again.")
     args = parser.parse_args()
 
     workspace = Path(args.workspace).expanduser().resolve()
@@ -62,18 +97,21 @@ def main() -> None:
         validate_skill(source_skill, name)
         skill_plan.append((source_skill, destination / name, name))
 
-    # Validate the complete bundled analyzer before touching an attendee's project.
-    subprocess.run([sys.executable, str(shared_source / "report_core.py"), "--self-test"], check=True)
-
     install_plan = skill_plan + [(shared_source, shared_target, shared_target.name)]
     existing = [target for _, target, _ in install_plan if target.exists()]
     receipt = workspace / "SKILLS-INSTALLED.md"
-    if existing and not args.replace:
-        rendered = ", ".join(str(path.relative_to(workspace)) for path in existing)
-        raise ValueError(
-            f"Standard skill installation already exists at: {rendered}. "
-            "No files were changed. Re-run with --replace to back it up and update it."
-        )
+    if args.verify or ((existing or receipt.exists()) and not args.replace):
+        try:
+            verify_installation(workspace, platform, destination, manifest["version"], install_plan, receipt)
+        except (ValueError, OSError, subprocess.CalledProcessError) as error:
+            raise ValueError(
+                f"Could not verify the existing Standard skill installation: {error} "
+                "Review it before using --replace to back it up and update it."
+            ) from error
+        return
+
+    # Validate the complete bundled analyzer before touching an attendee's project.
+    subprocess.run([sys.executable, "-B", str(shared_source / "report_core.py"), "--self-test"], check=True)
 
     timestamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     backup_root = workspace / ".standard-skill-backups" / timestamp
@@ -100,7 +138,7 @@ def main() -> None:
                 validate_skill(target, label)
                 installed.append(label)
 
-        subprocess.run([sys.executable, str(shared_target / "report_core.py"), "--self-test"], check=True)
+        subprocess.run([sys.executable, "-B", str(shared_target / "report_core.py"), "--self-test"], check=True)
     except (OSError, ValueError, subprocess.CalledProcessError):
         for target in reversed(created):
             if target.exists():
