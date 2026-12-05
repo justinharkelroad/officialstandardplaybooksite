@@ -12,6 +12,7 @@ import TheTool from "./pages/TheTool";
 const MemberLogin = lazy(() => import("./app/LoginRoute"));
 const ResetPassword = lazy(() => import("./app/pages/ResetPassword"));
 const MemberApp = lazy(() => import("./app/MemberAppRoutes"));
+const ScrollStory = lazy(() => import("./pages/ScrollStory"));
 const AIInstall = lazy(() => import("./pages/AIInstall"));
 const AIInstallPrework = lazy(() => import("./pages/AIInstallPrework"));
 const AIInstallReady = lazy(() => import("./pages/AIInstallReady"));
@@ -144,6 +145,7 @@ const App = () => (
           <Route path="/standard90" element={<BoldStandard90 />} />
           <Route path="/standard-90" element={<Navigate to="/standard90" replace />} />
           <Route path="/ascension" element={<Ascension />} />
+          <Route path="/scroll-preview" element={<Suspense fallback={null}><ScrollStory /></Suspense>} />
           <Route path="/aiinstall" element={<Suspense fallback={null}><AIInstall /></Suspense>} />
           <Route
             path="/aiinstall/prework/claude"

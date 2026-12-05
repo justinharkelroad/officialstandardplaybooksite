@@ -1,0 +1,231 @@
+/* /scroll-preview: pinned, scroll-scrubbed story. Uses the funnel-page tokens. */
+
+.ss-track {
+  position: relative;
+}
+
+.ss-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--fn-paper);
+}
+
+.ss-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ss-overlay {
+  position: absolute;
+  inset: 0;
+  width: min(100% - 48px, 1320px);
+  margin-inline: auto;
+  padding: 96px 0 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "kicker . ."
+    "copy . index"
+    "number . hint";
+  pointer-events: none;
+}
+
+.ss-overlay a,
+.ss-overlay button {
+  pointer-events: auto;
+}
+
+.ss-kicker {
+  grid-area: kicker;
+  margin: 0;
+}
+
+.ss-copy {
+  grid-area: copy;
+  align-self: center;
+}
+
+.ss-headline {
+  font-size: clamp(44px, 6.2vw, 104px);
+}
+
+.ss-body {
+  max-width: 34ch;
+  margin: 22px 0 0;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.5;
+  color: var(--fn-muted);
+}
+
+.ss-cta {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 14px 26px;
+  color: var(--fn-paper);
+  background: var(--fn-ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.ss-cta:hover {
+  background: var(--fn-blue);
+}
+
+.ss-number {
+  grid-area: number;
+  align-self: end;
+  font-size: clamp(56px, 7vw, 112px);
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-index {
+  grid-area: index;
+  align-self: center;
+  margin: 0;
+  padding: 0 14px 0 0;
+  list-style: none;
+  border-right: 1px solid var(--fn-line);
+  text-align: right;
+}
+
+.ss-index button {
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  color: var(--fn-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.28;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.ss-index button span {
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-index button:hover,
+.ss-index button.is-active {
+  opacity: 1;
+}
+
+.ss-hint {
+  grid-area: hint;
+  align-self: end;
+  justify-self: end;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fn-muted);
+  transition: opacity 0.3s ease;
+}
+
+.ss-hint.is-hidden {
+  opacity: 0;
+}
+
+.ss-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Phones: copy on top, art in the lower two thirds, index as a bottom row of numbers. */
+@media (max-width: 767px) {
+  .ss-overlay {
+    width: calc(100% - 32px);
+    padding: 84px 0 22px;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "kicker kicker"
+      "copy copy"
+      ". ."
+      "index number";
+  }
+
+  .ss-copy {
+    align-self: start;
+    margin-top: 14px;
+  }
+
+  .ss-headline {
+    font-size: clamp(38px, 11.5vw, 56px);
+  }
+
+  .ss-body {
+    margin-top: 12px;
+  }
+
+  .ss-cta {
+    margin-top: 16px;
+  }
+
+  .ss-number {
+    font-size: 56px;
+  }
+
+  .ss-index {
+    display: flex;
+    gap: 14px;
+    align-self: end;
+    padding: 0;
+    border-right: 0;
+    text-align: left;
+  }
+
+  .ss-index button {
+    padding: 6px 0;
+    font-size: 0;
+  }
+
+  .ss-index button span {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .ss-hint {
+    display: none;
+  }
+}
+
+/* Reduced motion: stacked stills, no pinning. */
+.ss-static {
+  margin: 0;
+  padding: 56px 0 0;
+  list-style: none;
+}
+
+.ss-static-item {
+  padding-bottom: 48px;
+}
+
+.ss-static-item img {
+  display: block;
+  width: 100%;
+  max-width: 1120px;
+  height: auto;
+  margin-inline: auto;
+}
