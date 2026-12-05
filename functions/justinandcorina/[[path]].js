@@ -88,6 +88,7 @@ export async function onRequest({ request }) {
     out.set("Location", MOUNT + next.pathname + next.search + next.hash);
   }
   if (out.get("Content-Type")?.startsWith("text/html")) {
+    out.set("Cache-Control", "private, no-store, no-transform");
     out.set(
       "Content-Security-Policy",
       "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",

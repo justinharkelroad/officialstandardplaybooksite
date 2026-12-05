@@ -79,3 +79,11 @@ test("upstream redirects stay in the app", async (t) => {
   assert.equal(res.status, 301);
   assert.equal(res.headers.get("Location"), "/justinandcorina/brand/");
 });
+
+test("private app pages opt out of edge-injected scripts", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    new Response("<html></html>", { headers: { "Content-Type": "text/html" } }),
+  );
+  const res = await gateway(root + "/");
+  assert.equal(res.headers.get("Cache-Control"), "private, no-store, no-transform");
+});
