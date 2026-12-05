@@ -26,11 +26,13 @@ SUBJECT: The exact same black hardcover book from the attached image, now closed
 The book is rotated to a three-quarter view: front cover and spine both visible, the top tilted slightly back away from the camera, as if caught mid-rotation. Same linen weave, same debossed border, same warm white page edges. The blue ribbon trails downward and slightly left in a gentle curve, as if the book has just turned.
 A faint blurred shadow sits on the surface directly below it. Nothing else in the frame.
 
-## KF4 (attach approved KF6)
+## KF4 (attach approved KF5)
 
-SUBJECT: The same book mid-assembly, floating about 4 inches above the surface, seen from the same three-quarter angle.
-In the center is a tight, square block of exactly 20 warm white sheets, edges perfectly aligned, forming the page block. The two matte black cloth cover boards from the attached image are open about 30 degrees on each side of the block, like a book closing around its pages. Along the exposed spine edge, a single vivid blue #2997ff thread runs in five neat, evenly spaced stitches, with a short loose tail of thread curling off the top. The blue ribbon lies between the pages with its tail hanging below.
-Five small blue square tabs stick out a quarter inch along the right edge of the page block, evenly spaced.
+SUBJECT: The exact same black hardcover book from the attached image, at the exact same size, position, three-quarter angle and floating height, with one change: its front cover is swung open about 40 degrees.
+This is one ordinary case-bound hardcover book. The spine is on the left and stays closed, solid, rounded and covered in the same matte black cloth, exactly as in the attached image. The front cover is hinged to that spine along its left edge, like a door, and swings open toward the camera and to the left by about 40 degrees. The back cover stays flat against the back of the page block. The inside of the open front cover is plain warm white endpaper.
+Because the cover is open, the page block is now visible: a neat block of warm white pages, edges perfectly aligned, the first page blank and flat. Five small vivid blue #2997ff rectangular index tabs stick out a quarter inch from the right-hand fore-edge of the page block, the edge opposite the spine, evenly spaced from top to bottom.
+The same blue satin ribbon bookmark hangs from the bottom of the page block near the spine and trails downward in a gentle curve.
+There is no visible thread, no stitching, no exposed binding, no second book, no loose boards. Everything is attached as in a normal finished book. A faint blurred shadow sits on the surface directly below it. Nothing else in the frame.
 
 ## KF3 (attach approved KF4)
 

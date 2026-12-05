@@ -14,7 +14,7 @@ mkdirSync(out, { recursive: true });
 const W = 1672;
 const H = 941;
 const TARGET = [0xf4, 0xf2, 0xee];
-const BOOK_HEIGHT = Math.round(H * 0.63); // dark-cover bounding height for KF4, KF5, KF6
+const BOOK_HEIGHT = Math.round(H * 0.63); // dark-cover bounding height for KF5, KF6
 const FEATHER = 70;
 
 type Box = { x0: number; y0: number; x1: number; y1: number };
@@ -95,7 +95,7 @@ for (const k of [1, 2, 3, 4, 5, 6]) {
   }
   const zoneNote = `zone=${zone.x0},${zone.y0}-${zone.x1},${zone.y1}`;
 
-  const isBook = k >= 4;
+  const isBook = k >= 5; // KF4 is the open book: its dark bounding box includes the swung cover, so it keeps its own scale
   const box = isBook
     ? bbox(px, (r, g, b) => (r + g + b) / 3 < 70)
     : bbox(px, (r, g, b) => Math.max(Math.abs(r - TARGET[0]), Math.abs(g - TARGET[1]), Math.abs(b - TARGET[2])) > 34);
