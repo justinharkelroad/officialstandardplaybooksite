@@ -58,6 +58,8 @@ export interface VslPlayerProps {
   className?: string;
   /** Colour for the chapter bar and buttons. */
   accent?: string;
+  /** Start playing muted on load (the default). Off: waits for a tap, and loads only the metadata. */
+  autoplay?: boolean;
 }
 
 /* ── Playback engines ───────────────────────────────────── */
@@ -83,12 +85,12 @@ interface EngineCallbacks {
 
 const ignore = () => undefined;
 
-function createHtml5Engine(host: HTMLDivElement, video: VslVideo, cb: EngineCallbacks): Engine {
+function createHtml5Engine(host: HTMLDivElement, video: VslVideo, cb: EngineCallbacks, autoplay = true): Engine {
   const el = document.createElement('video');
   el.muted = true;
-  el.autoplay = true;
+  el.autoplay = autoplay;
   el.playsInline = true;
-  el.preload = 'auto';
+  el.preload = autoplay ? 'auto' : 'metadata';
   el.setAttribute('playsinline', '');
   el.setAttribute('webkit-playsinline', '');
   if (video.poster) el.poster = video.poster;
@@ -119,7 +121,7 @@ function createHtml5Engine(host: HTMLDivElement, video: VslVideo, cb: EngineCall
   el.addEventListener('pause', onPause);
   el.addEventListener('ended', onEnded);
   el.addEventListener('error', onError);
-  el.play().catch(() => cb.onPlaying(false));
+  if (autoplay) el.play().catch(() => cb.onPlaying(false));
 
   return {
     // Every call stays synchronous so iPhone Safari still sees the tap.
@@ -265,7 +267,7 @@ type Overlay = 'unmute' | 'resume' | 'tap' | null;
 
 /* ── Component ──────────────────────────────────────────── */
 
-const VslPlayer = ({ video, onEvent, onReveal, className, accent = '#2997FF' }: VslPlayerProps) => {
+const VslPlayer = ({ video, onEvent, onReveal, className, accent = '#2997FF', autoplay = true }: VslPlayerProps) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<Engine | null>(null);
@@ -375,7 +377,7 @@ const VslPlayer = ({ video, onEvent, onReveal, className, accent = '#2997FF' }: 
       onError: (message) => setError(message),
     };
     const engine = source === 'html5'
-      ? createHtml5Engine(host, video, callbacks)
+      ? createHtml5Engine(host, video, callbacks, autoplay)
       : createVimeoEngine(host, video, callbacks);
     engineRef.current = engine;
     return () => {
@@ -514,9 +516,9 @@ const VslPlayer = ({ video, onEvent, onReveal, className, accent = '#2997FF' }: 
         {source !== 'none' && !error && overlay && (
           <div className="vslp-overlay">
             {overlay === 'unmute' && (
-              <button type="button" className="vslp-cta" onClick={() => startWithSound(0, 'restart')}>
-                <SoundIcon />
-                <span>Tap to unmute and restart</span>
+              <button type="button" className="vslp-cta" onClick={() => startWithSound(0, autoplay ? 'restart' : 'play')}>
+                {autoplay ? <SoundIcon /> : <PlayIcon />}
+                <span>{autoplay ? 'Tap to unmute and restart' : 'Play with sound'}</span>
               </button>
             )}
             {overlay === 'resume' && (

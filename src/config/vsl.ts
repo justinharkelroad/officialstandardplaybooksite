@@ -65,6 +65,53 @@ export const VSL_VIDEOS = {
     revealAt: 81,
     milestones: MILESTONES,
   },
+  // The three /prep videos for a booked fit call (Justin's Dec 7 video: watch the intro, then the
+  // coaching or the Agency Brain video). Their own ids keep their resume point and milestones apart
+  // from the same footage elsewhere, and /prep reports each one to Agency Brain (prepWatch.ts).
+  'prep-intro': {
+    id: 'prep-intro',
+    // "Watch the Video" (Justin, 2026-12-07), 1:12, re-encoded to 720p to fit Pages' 25 MiB limit.
+    vimeoId: 'NONE',
+    src: '/video/fit-call-intro.mp4',
+    poster: '/video/fit-call-intro-poster.jpg',
+    chapters: [{ title: 'Start here', start: 0 }],
+    revealAt: 9999,
+    milestones: MILESTONES,
+  },
+  'prep-coaching': {
+    id: 'prep-coaching',
+    // The homepage video (sp-main), as the coaching video (Mary, 2026-12-07).
+    vimeoId: 'NONE',
+    src: 'https://media.standardplaybook.com/vsl/standard-vsl-2026-11-14-v3.mp4',
+    poster: '/video/standard-vsl-poster.jpg',
+    chapters: [
+      { title: 'Who this is for', start: 0 },
+      { title: 'Why consistency breaks', start: 29.2 },
+      { title: "It's a standard problem", start: 62.7 },
+      { title: 'Who I am', start: 106.2 },
+      { title: 'How Standard works', start: 167.2 },
+      { title: 'Inside the room', start: 240.5 },
+      { title: 'The guarantee', start: 312.9 },
+      { title: "Which one's for you", start: 345.4 },
+      { title: 'Make the choice', start: 404.5 },
+    ],
+    revealAt: 9999,
+    milestones: MILESTONES,
+  },
+  'prep-agency-brain': {
+    id: 'prep-agency-brain',
+    // The three Agency Brain demo clips from /start (DEMO_CLIPS), joined in that order, 1:29.
+    vimeoId: 'NONE',
+    src: '/video/agency-brain-tour.mp4',
+    poster: '/video/agency-brain-call-scoring-poster.jpg',
+    chapters: [
+      { title: 'A scored sales call', start: 0 },
+      { title: 'Live Call Coach, live', start: 24.5 },
+      { title: 'A weekly scorecard', start: 54.5 },
+    ],
+    revealAt: 9999,
+    milestones: MILESTONES,
+  },
   mirror: {
     id: 'mirror',
     vimeoId: 'PLACEHOLDER_MIRROR',
