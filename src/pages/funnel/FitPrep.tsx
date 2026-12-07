@@ -11,18 +11,15 @@ import { START_PRICING_ORDER } from '@/config/startPage';
 import { captureMirrorAttribution } from '@/lib/mirrorAttribution';
 import { trackVslEvent } from '@/lib/funnel/track';
 import type { VslEvent } from '@/components/vsl/VslPlayer';
-import { readPrepToken, reportBookingReason, reportPrepWatch, type BookingReason } from '@/lib/funnel/prepWatch';
+import { readPrepToken, reportPrepWatch } from '@/lib/funnel/prepWatch';
 import './Funnel.css';
 
 const INTRO = VSL_VIDEOS['prep-intro'];
-const COACHING = VSL_VIDEOS['prep-coaching'];
-const AGENCY_BRAIN = VSL_VIDEOS['prep-agency-brain'];
 
-/** "Why are you booking?" The answer goes to Agency Brain with the person's own link. */
-const REASONS: { key: BookingReason; label: string }[] = [
-  { key: 'coaching', label: 'Coaching for me and my team' },
-  { key: 'agency_brain', label: 'Agency Brain, the software' },
-  { key: 'both', label: 'Both' },
+/** The two videos, each on its own page with a sign-off (Justin, 2026-12-07). */
+const VIDEO_PAGES = [
+  { path: '/prep/coaching', kicker: 'Coaching', text: 'Talk about your team and coaching.', cta: 'Watch the coaching video' },
+  { path: '/prep/agency-brain', kicker: 'Agency Brain', text: 'Technology and software to run your agency more efficiently.', cta: 'Watch the Agency Brain video' },
 ];
 
 /** Coaching list: everything on /start except the Agency Brain software rows. */
@@ -36,21 +33,21 @@ const PREP_SOURCE = 'standard-fit-prep';
 
 /**
  * /prep: the link in every fit-call reminder email and text. Justin's intro
- * video, then the coaching or the Agency Brain video, whichever matches why
- * they booked (Justin, 2026-12-07: unwatched means the first 10 minutes of the
- * call are spent watching it). Then the same onboarding form (saved to
- * booking_leads with its own source, no redirect to the calendar since they
- * already booked), then the program list. Opened from a reminder (?p=<token>),
- * it tells Agency Brain which videos they watched and why they booked.
+ * video, then links to the coaching and Agency Brain video pages (one video and
+ * a sign-off each), whichever matches why they booked (Justin, 2026-12-07:
+ * unwatched means the first 10 minutes of the call are spent watching it). Then
+ * the same onboarding form (saved to booking_leads with its own source, no
+ * redirect to the calendar since they already booked), then the program list.
+ * Opened from a reminder (?p=<token>), it tells Agency Brain how far the intro
+ * got, and the links to the video pages carry the token on.
  */
 const FitPrep = () => {
   const [submitted, setSubmitted] = useState(false);
   const [token] = useState(readPrepToken);
-  const [reason, setReason] = useState<BookingReason | null>(null);
 
   useEffect(() => {
     captureMirrorAttribution();
-    // The page loads after the browser looks for #intro / #coaching / #agency-brain.
+    // The page loads after the browser looks for #intro / #form.
     const id = window.location.hash.slice(1);
     if (id) window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 50);
   }, []);
@@ -60,12 +57,7 @@ const FitPrep = () => {
     reportPrepWatch(token, event);
   };
 
-  const choose = (next: BookingReason) => {
-    setReason(next);
-    reportBookingReason(token, next);
-  };
-
-  const picked = (key: 'coaching' | 'agency_brain') => reason === key || reason === 'both';
+  const withToken = (path: string) => (token ? `${path}?p=${token}` : path);
 
   return (
     <main className="funnel-page">
@@ -92,35 +84,28 @@ const FitPrep = () => {
         </div>
       </section>
 
-      <section className="fn-section" id="why">
+      <section className="fn-section" id="videos">
         <div className="fn-shell">
           <div className="fn-section-head">
             <p className="fn-kicker">2. Then watch the one that matches why you booked</p>
-            <h2 className="fn-display fn-h2">Why are you booking?</h2>
+            <h2 className="fn-display fn-h2">Coaching, or Agency Brain?</h2>
             <p className="fn-small" style={{ margin: '8px 0 0' }}>
-              If you haven&rsquo;t watched the video, the first 10 minutes of the call will be spent watching it.
+              Each video is on its own page. Sign off at the end of it. If you haven&rsquo;t watched the video, the first 10 minutes of the call will be spent watching it.
             </p>
           </div>
-          <div role="group" aria-label="Why are you booking?" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, margin: '0 0 32px' }}>
-            {REASONS.map(({ key, label }) => (
-              <button type="button" key={key} aria-pressed={reason === key} onClick={() => choose(key)}
-                className={`fn-btn ${reason === key ? 'fn-btn--blue' : 'fn-btn--ghost'}`}>{label}</button>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+            {VIDEO_PAGES.map(({ path, kicker, text, cta }) => (
+              <div key={path} style={{ border: '1.5px solid #0A0A0B', padding: '24px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <p className="fn-kicker" style={{ margin: 0 }}>{kicker}</p>
+                <h3 className="fn-display fn-h3" style={{ margin: 0 }}>{text}</h3>
+                <Link className="fn-btn fn-btn--blue" to={withToken(path)} style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>{cta}</Link>
+              </div>
             ))}
-          </div>
-          <div className="fn-player" id="coaching" style={{ scrollMarginTop: 24, marginBottom: 40 }}>
-            <p className="fn-kicker">{picked('coaching') ? 'Your video · ' : ''}Coaching</p>
-            <h3 className="fn-display fn-h3" style={{ margin: '0 0 12px' }}>Talk about your team and coaching.</h3>
-            <VslPlayer video={COACHING} onEvent={onVideoEvent} autoplay={false} />
-          </div>
-          <div className="fn-player" id="agency-brain" style={{ scrollMarginTop: 24 }}>
-            <p className="fn-kicker">{picked('agency_brain') ? 'Your video · ' : ''}Agency Brain</p>
-            <h3 className="fn-display fn-h3" style={{ margin: '0 0 12px' }}>Technology and software to run your agency more efficiently.</h3>
-            <VslPlayer video={AGENCY_BRAIN} onEvent={onVideoEvent} autoplay={false} />
           </div>
         </div>
       </section>
 
-      <section className="fn-section" id="form">
+      <section className="fn-section" id="form" style={{ scrollMarginTop: 24 }}>
         <div className="fn-shell fn-shell--narrow">
           <div className="fn-section-head">
             <p className="fn-kicker">Required</p>
