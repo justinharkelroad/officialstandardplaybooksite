@@ -25,6 +25,7 @@ const FunnelBook = lazy(() => import("./pages/funnel/Book"));
 const FunnelBookCall = lazy(() => import("./pages/funnel/BookCall"));
 const FunnelBooked = lazy(() => import("./pages/funnel/Booked"));
 const FunnelFitPrep = lazy(() => import("./pages/funnel/FitPrep"));
+const FunnelPrepVideo = lazy(() => import("./pages/funnel/PrepVideo"));
 const FunnelThanks = lazy(() => import("./pages/funnel/Thanks"));
 import CallScoring from "./pages/CallScoring";
 import Privacy from "./pages/Privacy";
@@ -114,6 +115,8 @@ const App = () => (
           <Route path="/book-call" element={<Suspense fallback={null}><FunnelBookCall /></Suspense>} />
           <Route path="/booked" element={<Suspense fallback={null}><FunnelBooked /></Suspense>} />
           <Route path="/prep" element={<Suspense fallback={null}><FunnelFitPrep /></Suspense>} />
+          <Route path="/prep/coaching" element={<Suspense fallback={null}><FunnelPrepVideo which="coaching" /></Suspense>} />
+          <Route path="/prep/agency-brain" element={<Suspense fallback={null}><FunnelPrepVideo which="agency_brain" /></Suspense>} />
           <Route path="/thanks" element={<Suspense fallback={null}><FunnelThanks /></Suspense>} />
           <Route path="/about" element={<BoldAbout />} />
           <Route path="/legacy-about" element={<Navigate to="/about" replace />} />

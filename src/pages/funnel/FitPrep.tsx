@@ -10,9 +10,17 @@ import { AgencyBrainBox, AgencyBrainIncluded } from '@/components/funnel/AgencyB
 import { START_PRICING_ORDER } from '@/config/startPage';
 import { captureMirrorAttribution } from '@/lib/mirrorAttribution';
 import { trackVslEvent } from '@/lib/funnel/track';
+import type { VslEvent } from '@/components/vsl/VslPlayer';
+import { readPrepToken, reportPrepWatch } from '@/lib/funnel/prepWatch';
 import './Funnel.css';
 
-const video = VSL_VIDEOS['sp-precall'];
+const INTRO = VSL_VIDEOS['prep-intro'];
+
+/** The two videos, each on its own page with a sign-off (Justin, 2026-12-07). */
+const VIDEO_PAGES = [
+  { path: '/prep/coaching', kicker: 'Coaching', text: 'Talk about your team and coaching.', cta: 'Watch the coaching video' },
+  { path: '/prep/agency-brain', kicker: 'Agency Brain', text: 'Technology and software to run your agency more efficiently.', cta: 'Watch the Agency Brain video' },
+];
 
 /** Coaching list: everything on /start except the Agency Brain software rows. */
 const COACHING_ORDER = START_PRICING_ORDER.filter((key) => !key.startsWith('agencyBrain'));
@@ -24,17 +32,32 @@ const FEATURED_KEY = 'boardroom';
 const PREP_SOURCE = 'standard-fit-prep';
 
 /**
- * /prep: the link Justin sends to anyone who booked a StandardFit call
- * straight from the calendar and skipped the background form. Pre-call video,
+ * /prep: the link in every fit-call reminder email and text. Justin's intro
+ * video, then links to the coaching and Agency Brain video pages (one video and
+ * a sign-off each), whichever matches why they booked (Justin, 2026-12-07:
+ * unwatched means the first 10 minutes of the call are spent watching it). Then
  * the same onboarding form (saved to booking_leads with its own source, no
  * redirect to the calendar since they already booked), then the program list.
+ * Opened from a reminder (?p=<token>), it tells Agency Brain how far the intro
+ * got, and the links to the video pages carry the token on.
  */
 const FitPrep = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [token] = useState(readPrepToken);
 
   useEffect(() => {
     captureMirrorAttribution();
+    // The page loads after the browser looks for #intro / #form.
+    const id = window.location.hash.slice(1);
+    if (id) window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 50);
   }, []);
+
+  const onVideoEvent = (event: VslEvent) => {
+    trackVslEvent(event);
+    reportPrepWatch(token, event);
+  };
+
+  const withToken = (path: string) => (token ? `${path}?p=${token}` : path);
 
   return (
     <main className="funnel-page">
@@ -52,19 +75,37 @@ const FitPrep = () => {
         <div className="fn-shell">
           <p className="fn-kicker">Before your call</p>
           <h1 className="fn-display fn-h1">Two things <span className="fn-accent">before we talk.</span></h1>
-          <p className="fn-lede">Watch the video. Then fill out the form below so the call goes to your agency, not background questions.</p>
-          <div className="fn-player">
-            <VslPlayer video={video} onEvent={trackVslEvent} />
+          <p className="fn-lede">Watch the videos. Then fill out the form below so the call goes to your agency, not background questions.</p>
+          <div className="fn-player" id="intro" style={{ scrollMarginTop: 24 }}>
+            <p className="fn-kicker">1. Start here</p>
+            <VslPlayer video={INTRO} onEvent={onVideoEvent} />
             <p className="fn-disclaimer">{RESULTS_DISCLAIMER}</p>
           </div>
-          <a className="ab-note" href="#agency-brain">
-            <span className="ab-note__q">Only interested in the software?</span>
-            <span className="ab-note__a">That's okay too. Fill out the form, then see Agency Brain below. &darr;</span>
-          </a>
         </div>
       </section>
 
-      <section className="fn-section" id="form">
+      <section className="fn-section" id="videos">
+        <div className="fn-shell">
+          <div className="fn-section-head">
+            <p className="fn-kicker">2. Then watch the one that matches why you booked</p>
+            <h2 className="fn-display fn-h2">Coaching, or Agency Brain?</h2>
+            <p className="fn-small" style={{ margin: '8px 0 0' }}>
+              Each video is on its own page. Sign off at the end of it. If you haven&rsquo;t watched the video, the first 10 minutes of the call will be spent watching it.
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+            {VIDEO_PAGES.map(({ path, kicker, text, cta }) => (
+              <div key={path} style={{ border: '1.5px solid #0A0A0B', padding: '24px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <p className="fn-kicker" style={{ margin: 0 }}>{kicker}</p>
+                <h3 className="fn-display fn-h3" style={{ margin: 0 }}>{text}</h3>
+                <Link className="fn-btn fn-btn--blue" to={withToken(path)} style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>{cta}</Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="fn-section" id="form" style={{ scrollMarginTop: 24 }}>
         <div className="fn-shell fn-shell--narrow">
           <div className="fn-section-head">
             <p className="fn-kicker">Required</p>
@@ -87,7 +128,7 @@ const FitPrep = () => {
         </div>
       </section>
 
-      <AgencyBrainBox id="agency-brain" />
+      <AgencyBrainBox id="agency-brain-plans" />
 
       <section className="fn-section">
         <div className="fn-shell">
