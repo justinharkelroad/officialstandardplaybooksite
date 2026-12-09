@@ -47,6 +47,8 @@ async function zoomToken(env: Env): Promise<string> {
   if (token && token.expires > Date.now() + 60_000) return token.value;
   if (!tokenRequest) {
     tokenRequest = (async () => {
+      // Manual mode works on this project's compatibility date. Rejecting
+      // every non-2xx response below also rejects redirects without following.
       const response = await fetch('https://zoom.us/oauth/token', {
         method: 'POST',
         headers: {
@@ -55,7 +57,7 @@ async function zoomToken(env: Env): Promise<string> {
         },
         body: new URLSearchParams({ grant_type: 'account_credentials', account_id: env.ZOOM_ACCOUNT_ID! }),
         signal: AbortSignal.timeout(8000),
-        redirect: 'error',
+        redirect: 'manual',
       });
       if (!response.ok) throw new ScheduleError('zoom_authentication_unavailable', undefined, response.status);
       const result = await response.json() as { access_token?: string; expires_in?: number };
@@ -96,7 +98,7 @@ export async function onRequest(context: {
     const calls = await Promise.all((Object.keys(ZOOM_CALLS) as CallId[]).map(async id => {
       const response = await fetch(`https://api.zoom.us/v2/meetings/${ZOOM_CALLS[id].meetingId}`, {
         headers: { Authorization: `Bearer ${accessToken}` },
-        signal: AbortSignal.timeout(8000), redirect: 'error',
+        signal: AbortSignal.timeout(8000), redirect: 'manual',
       });
       if (!response.ok) {
         if (response.status === 401) token = undefined;

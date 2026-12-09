@@ -71,6 +71,7 @@ test('API uses only GET meeting reads and returns public schedule fields', async
   globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = String(input);
     requests.push({ url, method: init?.method || 'GET' });
+    assert.equal(init?.redirect, 'manual', 'Cloudflare-compatible mode must not follow redirects');
     if (url === 'https://zoom.us/oauth/token') return Response.json({ access_token: 'TEST_TOKEN', expires_in: 3600 });
     const entry = Object.entries(ZOOM_CALLS).find(([, c]) => url.endsWith('/' + c.meetingId));
     assert.ok(entry);
