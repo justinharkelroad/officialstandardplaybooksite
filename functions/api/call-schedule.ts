@@ -13,18 +13,26 @@ interface ZoomMeeting {
   occurrences?: { status?: string; start_time?: string; duration?: number }[];
 }
 
+// Fixed diagnostic codes identify configuration failures without disclosing
+// upstream response bodies, tokens, host links, or private account data.
+class ScheduleError extends Error {
+  constructor(readonly code: string, readonly call?: CallId, readonly upstreamStatus?: number) {
+    super(code);
+  }
+}
+
 // Export only public scheduling fields. Never expose the raw Zoom response,
 // start_url, host key, attendee links, registrants, or credentials.
 export function publicMeeting(id: CallId, meeting: ZoomMeeting, now = new Date()): ZoomCall {
   const expected = ZOOM_CALLS[id];
-  if (String(meeting.id) !== expected.meetingId || meeting.topic !== expected.topic ||
-      !isRegistrationUrl(meeting.registration_url) || !Array.isArray(meeting.occurrences)) {
-    throw new Error('Zoom meeting identity mismatch');
-  }
+  if (String(meeting.id) !== expected.meetingId) throw new ScheduleError('zoom_meeting_id_mismatch', id);
+  if (meeting.topic !== expected.topic) throw new ScheduleError('zoom_meeting_topic_mismatch', id);
+  if (!isRegistrationUrl(meeting.registration_url)) throw new ScheduleError('zoom_registration_url_unavailable', id);
+  if (!Array.isArray(meeting.occurrences)) throw new ScheduleError('zoom_occurrences_unavailable', id);
   const occurrences = meeting.occurrences.filter(occ => occ.status === 'available').map(occ => {
     const start = Date.parse(occ.start_time || '');
     if (!Number.isFinite(start) || !Number.isFinite(occ.duration) || occ.duration! <= 0 || occ.duration! > 1440) {
-      throw new Error('Invalid Zoom occurrence');
+      throw new ScheduleError('zoom_occurrence_invalid', id);
     }
     return { startTime: new Date(start).toISOString(), endTime: new Date(start + occ.duration! * 60_000).toISOString() };
   }).filter(occ => Date.parse(occ.endTime) > now.getTime())
@@ -49,9 +57,9 @@ async function zoomToken(env: Env): Promise<string> {
         signal: AbortSignal.timeout(8000),
         redirect: 'error',
       });
-      if (!response.ok) throw new Error('Zoom authentication unavailable');
+      if (!response.ok) throw new ScheduleError('zoom_authentication_unavailable', undefined, response.status);
       const result = await response.json() as { access_token?: string; expires_in?: number };
-      if (!result.access_token || !Number.isFinite(result.expires_in)) throw new Error('Invalid Zoom authentication');
+      if (!result.access_token || !Number.isFinite(result.expires_in)) throw new ScheduleError('zoom_authentication_invalid');
       token = { value: result.access_token, expires: Date.now() + result.expires_in! * 1000 };
       return token.value;
     })().finally(() => { tokenRequest = undefined; });
@@ -92,15 +100,19 @@ export async function onRequest(context: {
       });
       if (!response.ok) {
         if (response.status === 401) token = undefined;
-        throw new Error('Zoom schedule unavailable');
+        throw new ScheduleError('zoom_meeting_read_failed', id, response.status);
       }
       return publicMeeting(id, await response.json() as ZoomMeeting, now);
     }));
     const response = json({ source: 'zoom', checkedAt: now.toISOString(), calls }, 200, true);
     if (cache) context.waitUntil(cache.put(cacheKey, response.clone()));
     return response;
-  } catch {
-    // Do not log upstream responses: they can contain private Zoom account data.
-    return json({ error: 'zoom_schedule_unavailable' }, 502);
+  } catch (error) {
+    // Only our fixed diagnostic codes and HTTP statuses are public. Never
+    // serialize an upstream response or an arbitrary exception message.
+    return json(error instanceof ScheduleError
+      ? { error: error.code, ...(error.call ? { call: error.call } : {}),
+          ...(error.upstreamStatus ? { upstreamStatus: error.upstreamStatus } : {}) }
+      : { error: 'zoom_schedule_unavailable' }, 502);
   }
 }

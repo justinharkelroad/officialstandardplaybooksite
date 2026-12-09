@@ -99,3 +99,19 @@ test('calls page uses verified Zoom data and never the old recurrence calculator
   assert.match(page, /December AI call canceled/);
   assert.match(page, /href=\{registerUrl\}/);
 });
+
+
+test('upstream failures expose only fixed diagnostics and never the upstream body', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (async () => Response.json({ message: 'PRIVATE_UPSTREAM_BODY', token: 'PRIVATE_TOKEN' }, { status: 403 })) as typeof fetch;
+  try {
+    const response = await onRequest({ request: new Request('https://standardplaybook.com/api/call-schedule'), env: {
+      ZOOM_ACCOUNT_ID:'TEST_ACCOUNT', ZOOM_CLIENT_ID:'TEST_CLIENT', ZOOM_CLIENT_SECRET:'TEST_SECRET',
+    }, waitUntil:()=>{} });
+    assert.equal(response.status, 502);
+    const body = await response.text();
+    assert.match(body, /zoom_meeting_read_failed/);
+    assert.match(body, /403/);
+    assert.doesNotMatch(body, /PRIVATE|TEST_/);
+  } finally { globalThis.fetch = originalFetch; }
+});
