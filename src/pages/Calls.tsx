@@ -2,7 +2,8 @@ import { motion } from 'framer-motion';
 import { Copy, ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import BoldNav from '@/components/BoldNav';
-import { getNextOccurrence, formatOccurrence, type CallId } from '@/lib/callSchedule';
+import { ZOOM_CALLS, VERIFIED_AT, VERIFIED_OCCURRENCES, nextOccurrence, formatZoomOccurrence, type CallId, type ZoomSchedule } from '@/lib/zoomCallSchedule';
+import { useZoomCallSchedule } from '@/lib/useZoomCallSchedule';
 
 /* ── Bold editorial tokens ─────────────────────────────── */
 const display = '"Anton", "Archivo Black", "Oswald", Impact, sans-serif';
@@ -34,18 +35,10 @@ interface Call {
   titleAccent?: string;
   tagline: string;
   cadenceLabel: string;
-  cadenceWeek: number;
-  meetingId: string;
-  registerUrl: string;
   logoUrl: string;
   dominant?: boolean;
   requiresMembership?: boolean;
   eligibility?: string;
-  cancelledOccurrence?: {
-    date: string;
-    reason: string;
-    href: string;
-  };
 }
 
 const CALLS: Call[] = [
@@ -55,10 +48,7 @@ const CALLS: Call[] = [
     title: 'Standard ×',
     titleAccent: 'AgencyBrain',
     tagline: 'Workflow, automations, and operational lift for the agency stack.',
-    cadenceLabel: '3rd Wednesday Monthly',
-    cadenceWeek: 3,
-    meetingId: '856 9609 1645',
-    registerUrl: 'https://us06web.zoom.us/meeting/register/Tw3bEqWhQ5OZWfulbi0JFw',
+    cadenceLabel: 'Monthly',
     logoUrl: `${STORAGE}/${encodeURIComponent('Standard Agencybrain Logo.png')}`,
     eligibility: 'Open to all Team Members',
   },
@@ -68,10 +58,7 @@ const CALLS: Call[] = [
     title: 'The Standard',
     titleAccent: 'Boardroom',
     tagline: 'Weekly mastermind. Real numbers, real wins, real accountability.',
-    cadenceLabel: 'Every Monday · 1 to 1:55 PM ET',
-    cadenceWeek: 1,
-    meetingId: '849 8063 5452',
-    registerUrl: 'https://us06web.zoom.us/meeting/register/SmhhvsDlS0y5dH_e-xAOKQ',
+    cadenceLabel: 'Weekly',
     logoUrl: `${STORAGE}/${encodeURIComponent('Standard Boardroom Logo.png')}`,
     dominant: true,
     requiresMembership: true,
@@ -83,18 +70,10 @@ const CALLS: Call[] = [
     title: 'Standard ×',
     titleAccent: 'AI',
     tagline: 'AI tools, prompts, and the new playbook for sales + service.',
-    cadenceLabel: '4th Wednesday Monthly',
-    cadenceWeek: 4,
-    meetingId: '852 6788 7373',
-    registerUrl: 'https://us06web.zoom.us/meeting/register/wXNHPvTaTR6PcTImd_ZnNg',
+    cadenceLabel: 'Monthly',
     logoUrl: `${STORAGE}/${encodeURIComponent('Standard Ai Training Logo.png')}`,
     requiresMembership: true,
     eligibility: 'Agency Owners, Key Employees & Managers Only',
-    cancelledOccurrence: {
-      date: '2026-08-26',
-      reason: 'Cancelled for The Agency AI Install',
-      href: '/aiinstall',
-    },
   },
 ];
 
@@ -105,18 +84,22 @@ const PERSONAL_ROOM = {
 };
 
 /* ── Call Card (editorial sheet) ───────────────────────── */
-const CallCard = ({ call, now }: { call: Call; now: Date }) => {
-  const occ = getNextOccurrence(call.id, call.cadenceWeek, now);
-  const dateLine = formatOccurrence(occ);
-  const cancellation = call.cancelledOccurrence?.date === occ.date
-    ? call.cancelledOccurrence
-    : undefined;
+const CallCard = ({ call, now, schedule }: { call: Call; now: Date; schedule: ZoomSchedule | null }) => {
+  const identity = ZOOM_CALLS[call.id];
+  const fresh = schedule && now.getTime() - Date.parse(schedule.checkedAt) <= 5 * 60_000;
+  const live = fresh ? schedule.calls.find(item => item.id === call.id) : undefined;
+  // Never resume calculated recurrences when Zoom is unavailable or exhausted.
+  const occurrences = live ? live.occurrences : schedule ? [] : VERIFIED_OCCURRENCES[call.id];
+  const occ = nextOccurrence(occurrences, now);
+  const dateLine = occ ? formatZoomOccurrence(occ) : 'Check Zoom for the next meeting';
+  const meetingId = identity.meetingId.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1 $2 $3');
+  const registerUrl = live?.registerUrl || identity.registerUrl;
   const [copied, setCopied] = useState(false);
   const dominant = !!call.dominant;
 
   const copyId = async () => {
     try {
-      await navigator.clipboard.writeText(call.meetingId);
+      await navigator.clipboard.writeText(meetingId);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch { /* noop */ }
@@ -217,31 +200,21 @@ const CallCard = ({ call, now }: { call: Call; now: Date }) => {
           }}>
             Next Meeting
           </div>
-          {cancellation ? (
-            <a
-              href={cancellation.href}
-              className="calls-cancellation-notice"
-              aria-label={`${dateLine}. ${cancellation.reason}. View The Agency AI Install event.`}
-            >
-              <span className="calls-cancellation-date">{dateLine}</span>
-              <span className="calls-cancellation-status">Cancelled</span>
-              <span className="calls-cancellation-reason">
-                <span>{cancellation.reason}</span>
-                <span className="calls-cancellation-link">
-                  View event <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </span>
-              </span>
-            </a>
-          ) : (
-            <div style={{
-              fontFamily: editorial, fontSize: 16, lineHeight: 1.2,
-              letterSpacing: '-0.005em', textTransform: 'uppercase',
-            }}>
-              {dateLine}
-              {occ.isOverride && (
-                <span style={{ color: blue, marginLeft: 8 }}>· Special</span>
-              )}
-            </div>
+          <div aria-live="polite" style={{
+            fontFamily: editorial, fontSize: 16, lineHeight: 1.2,
+            letterSpacing: '-0.005em', textTransform: 'uppercase',
+          }}>
+            {dateLine}
+          </div>
+          {call.id === 'ai' && now < new Date('2027-01-01T05:00:00Z') && (
+            <p style={{ fontFamily: body, fontSize: 12, lineHeight: 1.5, margin: '10px 0 0' }}>
+              December AI call canceled.
+            </p>
+          )}
+          {!live && (
+            <p style={{ fontFamily: body, fontSize: 11, lineHeight: 1.5, margin: '8px 0 0', opacity: 0.7 }}>
+              {occ ? `Last confirmed ${VERIFIED_AT}. Check Zoom for updates.` : 'Open registration below for the current schedule.'}
+            </p>
           )}
         </div>
 
@@ -266,7 +239,7 @@ const CallCard = ({ call, now }: { call: Call; now: Date }) => {
             <div className="select-all" style={{
               fontFamily: body, fontSize: 15, fontWeight: 600, letterSpacing: '0.04em',
             }}>
-              {call.meetingId}
+              {meetingId}
             </div>
           </div>
           <Copy className="w-4 h-4" style={{ opacity: copied ? 1 : 0.5, color: copied ? blue : 'currentColor' }} />
@@ -274,7 +247,7 @@ const CallCard = ({ call, now }: { call: Call; now: Date }) => {
 
         {/* CTA */}
         <a
-          href={call.registerUrl}
+          href={registerUrl}
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -325,6 +298,7 @@ const CallCard = ({ call, now }: { call: Call; now: Date }) => {
 const Calls = () => {
   const [copied, setCopied] = useState(false);
   const [scheduleNow, setScheduleNow] = useState(() => new Date());
+  const schedule = useZoomCallSchedule();
 
   useEffect(() => {
     const timer = window.setInterval(() => setScheduleNow(new Date()), 60_000);
@@ -341,93 +315,6 @@ const Calls = () => {
 
   return (
     <div style={{ background: paper, color: ink, fontFamily: body, minHeight: '100vh' }}>
-      <style>{`
-        .calls-cancellation-notice {
-          color: ${ink};
-          display: grid;
-          gap: 8px 10px;
-          grid-template-columns: 1fr auto;
-          margin: 0 -8px -4px;
-          padding: 8px;
-          text-decoration: none;
-          transition: background-color 180ms ease, color 180ms ease;
-        }
-        .calls-cancellation-date {
-          font-family: ${editorial};
-          font-size: 16px;
-          letter-spacing: -0.005em;
-          line-height: 1.2;
-          text-decoration: line-through;
-          text-decoration-color: ${blue};
-          text-decoration-thickness: 3px;
-          text-transform: uppercase;
-        }
-        .calls-cancellation-status {
-          align-self: start;
-          background: ${ink};
-          color: ${paper};
-          font-family: ${body};
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 0.14em;
-          padding: 4px 6px;
-          text-transform: uppercase;
-          transition: background-color 180ms ease, color 180ms ease;
-        }
-        .calls-cancellation-reason {
-          align-items: center;
-          color: ${ink};
-          display: flex;
-          font-family: ${body};
-          font-size: 11px;
-          font-weight: 700;
-          gap: 8px;
-          grid-column: 1 / -1;
-          justify-content: space-between;
-          letter-spacing: 0.06em;
-          line-height: 1.35;
-          text-transform: uppercase;
-          transition: color 180ms ease;
-        }
-        .calls-cancellation-link {
-          align-items: center;
-          color: ${blue};
-          display: inline-flex;
-          flex: 0 0 auto;
-          gap: 3px;
-        }
-        .calls-cancellation-notice:hover,
-        .calls-cancellation-notice:focus-visible {
-          background: ${ink};
-          color: ${paper};
-          outline: none;
-        }
-        .calls-cancellation-notice:hover .calls-cancellation-status,
-        .calls-cancellation-notice:focus-visible .calls-cancellation-status {
-          background: ${blue};
-          color: ${ink};
-        }
-        .calls-cancellation-notice:hover .calls-cancellation-reason,
-        .calls-cancellation-notice:focus-visible .calls-cancellation-reason {
-          color: ${paper};
-        }
-        .calls-cancellation-notice:focus-visible {
-          box-shadow: 0 0 0 3px ${blue};
-        }
-        @media (max-width: 420px) {
-          .calls-cancellation-reason {
-            align-items: flex-start;
-            flex-direction: column;
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .calls-cancellation-notice,
-          .calls-cancellation-status,
-          .calls-cancellation-reason {
-            transition: none;
-          }
-        }
-      `}</style>
       <BoldNav />
 
       {/* Hero */}
@@ -509,7 +396,7 @@ const Calls = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-5 md:items-center">
             {CALLS.map((c, i) => (
               <Reveal key={c.id} delay={i * 0.08}>
-                <CallCard call={c} now={scheduleNow} />
+                <CallCard call={c} now={scheduleNow} schedule={schedule} />
               </Reveal>
             ))}
           </div>

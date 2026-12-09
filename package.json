@@ -33,7 +33,8 @@
     "mobile:check-bundle": "node scripts/mobile-inspect-bundle.mjs",
     "mobile:sync": "npm run build:mobile && cap sync",
     "mobile:ios": "npm run mobile:sync && cap open ios",
-    "mobile:android": "npm run mobile:sync && cap open android"
+    "mobile:android": "npm run mobile:sync && cap open android",
+    "test:calls": "node --import tsx --test scripts/zoom-call-schedule.test.ts"
   },
   "dependencies": {
     "@11labs/react": "^0.2.0",
