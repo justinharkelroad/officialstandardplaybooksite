@@ -21,6 +21,13 @@ class ScheduleError extends Error {
   }
 }
 
+// The public Boardroom schedule skips these two Mondays even if Zoom
+// still lists the regular series. Never synthesize a replacement occurrence.
+const boardroomBreak = new Set(['2026-12-28', '2027-01-04']);
+const easternDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+
 // Export only public scheduling fields. Never expose the raw Zoom response,
 // start_url, host key, attendee links, registrants, or credentials.
 export function publicMeeting(id: CallId, meeting: ZoomMeeting, now = new Date()): ZoomCall {
@@ -36,6 +43,7 @@ export function publicMeeting(id: CallId, meeting: ZoomMeeting, now = new Date()
     }
     return { startTime: new Date(start).toISOString(), endTime: new Date(start + occ.duration! * 60_000).toISOString() };
   }).filter(occ => Date.parse(occ.endTime) > now.getTime())
+    .filter(occ => id !== 'boardroom' || !boardroomBreak.has(easternDate.format(Date.parse(occ.startTime))))
     .sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
   return { id, meetingId: expected.meetingId, registerUrl: meeting.registration_url, occurrences };
 }

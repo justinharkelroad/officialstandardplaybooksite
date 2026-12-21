@@ -25,6 +25,28 @@ test('December cancellation advances AI to Jan 27, with its matching registratio
   assert.doesNotMatch(JSON.stringify(result), /PRIVATE|password|start_url/);
 });
 
+test('Boardroom skips only the two holiday Mondays and resumes with actual Zoom dates', () => {
+  const afterSpecial = new Date('2026-12-21T20:00:00Z');
+  const meeting = {
+    id: 84980635452, topic: ZOOM_CALLS.boardroom.topic, registration_url: ZOOM_CALLS.boardroom.registerUrl,
+    occurrences: ['2027-01-18', '2026-12-28', '2027-01-11', '2027-01-04'].map(day => ({
+      status: 'available', start_time: day + 'T18:00:00Z', duration: 60,
+    })),
+  };
+  const result = publicMeeting('boardroom', meeting, afterSpecial);
+  assert.equal(result.registerUrl, ZOOM_CALLS.boardroom.registerUrl);
+  assert.equal(result.meetingId, '84980635452');
+  assert.equal(result.occurrences.length, 2);
+  assert.equal(formatZoomOccurrence(nextOccurrence(result.occurrences, afterSpecial)!),
+    'Mon, Jan 11, 2027 · 1:00 PM to 2:00 PM EST');
+  assert.equal(nextOccurrence(result.occurrences, new Date('2027-01-11T19:00:00Z'))?.startTime,
+    '2027-01-18T18:00:00.000Z');
+
+  const holidays = meeting.occurrences.filter(occ => /2026-12-28|2027-01-04/.test(occ.start_time));
+  assert.deepEqual(publicMeeting('boardroom', { ...meeting, occurrences: holidays }, afterSpecial).occurrences, []);
+  assert.equal(publicMeeting('ai', { ...ai, occurrences: holidays }, afterSpecial).occurrences.length, 2);
+});
+
 test('fails closed for the wrong meeting, wrong topic, unsafe link or invalid dates', () => {
   for (const change of [
     { id: 84980635452 }, { topic: 'STANDARD x AI WEEKLY' },
