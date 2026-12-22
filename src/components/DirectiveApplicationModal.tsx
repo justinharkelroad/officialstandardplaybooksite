@@ -178,7 +178,7 @@ const DirectiveApplicationModal = ({ open, onOpenChange }: DirectiveApplicationM
             fontFamily: body, fontSize: 14, fontWeight: 400, lineHeight: 1.55,
             color: ink, opacity: 0.7, marginTop: 12, maxWidth: 380,
           }}>
-            The Directive is full right now. Join the waitlist and we'll reach out personally when a seat opens. Want in now? Momentum is open.
+            The Directive is full right now. Join the waitlist and we'll reach out personally when a seat opens. Momentum is waitlist only too.
           </p>
 
           <div style={{ height: 1, background: ink, opacity: 0.15, margin: '24px 0 20px' }} />

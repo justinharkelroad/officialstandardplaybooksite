@@ -33,15 +33,14 @@ const Reveal = ({ children, className = '', delay = 0 }: { children: React.React
   </motion.div>
 );
 
-/* ── Waitlist redirect to Momentum ─────────────────────── */
+/* ── Momentum availability note ────────────────────────── */
 const MomentumLine = ({ className = '', onDark = false }: { className?: string; onDark?: boolean }) => (
   <p className={className} style={{
     fontFamily: body, fontSize: 14, fontWeight: 500, lineHeight: 1.5,
     color: onDark ? paper : ink, margin: 0,
   }}>
-    Want in now?{' '}
     <Link to="/momentum" style={{ color: onDark ? paper : ink, fontWeight: 700, textDecoration: 'none', borderBottom: `2px solid ${blue}` }}>
-      Momentum is open.
+      Momentum is waitlist only too.
     </Link>
   </p>
 );

@@ -133,7 +133,7 @@ const PricingRow = ({ offerKey, index }: { offerKey: OfferKey; index: number }) 
         <p className="fn-price-row__summary">
           {offer.summary}
           {offerKey === 'directive' && (
-            <> Want in now? <Link className="fn-link" to="/momentum">Momentum is open.</Link></>
+            <> <Link className="fn-link" to="/momentum">Momentum is waitlist only too.</Link></>
           )}
         </p>
         {offerKey === 'boardroom' && <AgencyBrainIncluded />}
