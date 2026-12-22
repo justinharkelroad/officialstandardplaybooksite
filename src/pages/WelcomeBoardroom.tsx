@@ -4,6 +4,7 @@ import VideoPlayer from '@/components/VideoPlayer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { ZOOM_CALLS } from '@/lib/zoomCallSchedule';
 
 const WelcomeBoardroom = () => {
   const faqs = [
@@ -52,7 +53,7 @@ const WelcomeBoardroom = () => {
             {/* CTA Buttons */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
               <Button 
-                onClick={() => window.open('https://us06web.zoom.us/meeting/register/tZIvdOuurTkvGtB3DFPus_VohU6a22LFlb8t', '_blank')}
+                onClick={() => window.open(ZOOM_CALLS.boardroom.registerUrl, '_blank')}
                 className="btn-primary text-lg py-6"
               >
                 BOOK BOARDROOM
@@ -307,28 +308,14 @@ const WelcomeBoardroom = () => {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Button 
-                onClick={() => window.open('YOUR_LINK_1_URL', '_blank')}
-                variant="outline"
-                className="text-lg py-6 border-primary/50 hover:bg-primary/10"
-              >
-                Resource Library
-              </Button>
-              <Button 
-                onClick={() => window.open('YOUR_LINK_2_URL', '_blank')}
-                variant="outline"
-                className="text-lg py-6 border-primary/50 hover:bg-primary/10"
-              >
-                Community Forum
-              </Button>
-              <Button 
-                onClick={() => window.open('YOUR_LINK_3_URL', '_blank')}
+                onClick={() => window.open('/calls', '_blank')}
                 variant="outline"
                 className="text-lg py-6 border-primary/50 hover:bg-primary/10"
               >
                 Training Calendar
               </Button>
               <Button 
-                onClick={() => window.open('YOUR_LINK_4_URL', '_blank')}
+                onClick={() => window.open('/contact', '_blank')}
                 variant="outline"
                 className="text-lg py-6 border-primary/50 hover:bg-primary/10"
               >

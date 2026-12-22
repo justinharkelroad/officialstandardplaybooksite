@@ -4,6 +4,8 @@ https://www.standardplaybook.com/* https://standardplaybook.com/:splat 301
 # Producer challenge retired pending revamp (temporary, so the URL can be reused)
 /the-challenge / 302
 /thechallenge / 302
+# StandardChallenge.com forwards to this uppercase path, and rules are case-sensitive
+/THECHALLENGE / 302
 /legacy-the-challenge / 302
 /producer-power-up / 302
 /PPUC / 302

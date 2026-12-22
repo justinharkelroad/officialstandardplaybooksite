@@ -9,7 +9,7 @@ const Navigation = () => {
   const isHomePage = location.pathname === '/';
 
   const navLinks = [
-    { label: 'Agency Brain', href: isHomePage ? '#agency-brain' : '/#agency-brain' },
+    { label: 'Agency Brain', href: isHomePage ? '#software' : '/#software' },
     { label: 'Programs', href: isHomePage ? '#programs' : '/#programs' },
     { label: '8-Week', to: '/sales-experience' },
     { label: 'Training', to: '/training' },

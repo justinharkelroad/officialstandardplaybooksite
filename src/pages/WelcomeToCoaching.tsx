@@ -4,6 +4,7 @@ import VideoPlayer from '@/components/VideoPlayer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { ZOOM_CALLS } from '@/lib/zoomCallSchedule';
 
 const WelcomeToCoaching = () => {
   const faqs = [
@@ -58,7 +59,7 @@ const WelcomeToCoaching = () => {
                 BOOK 1-ON-1 CALL
               </Button>
               <Button 
-                onClick={() => window.open('https://us06web.zoom.us/meeting/register/tZIvdOuurTkvGtB3DFPus_VohU6a22LFlb8t', '_blank')}
+                onClick={() => window.open(ZOOM_CALLS.boardroom.registerUrl, '_blank')}
                 className="btn-primary text-lg py-6"
               >
                 BOOK BOARDROOM
