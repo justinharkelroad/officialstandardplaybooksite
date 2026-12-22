@@ -54,20 +54,20 @@ The `{{var}}` syntax shown in email bodies below is for readability — in the a
 ## URL references
 
 - Book a 45-min Standard Fit call: `https://AGENCYCOACHING.as.me/standardfit`
-- Join Boardroom: `https://buy.stripe.com/aFa9AT4KOayO0hycG84Vy0l` (Stripe) or `https://link.fastpaydirect.com/payment-link/68371b280a5741f8835218c8` (FastPayDirect alt)
+- Join Boardroom: `https://buy.stripe.com/cNi6oH2CGeP4aWcbC44Vy0z` (Stripe, $399/mo)
 - Apply for 8-Week: `/8-week-apply` (use full domain in production emails)
 - Apply for Directive: `/directive`
 - Mirror PDF download: `[host on standardplaybook.com/mirror-workbook.pdf or Supabase storage — confirm with Justin]`
 
 ## Boardroom inclusions (verified facts — do not embellish)
 
-- Monthly 2-hour group coaching call (second Tuesday of every month)
-- Core-level access to Agency Brain (NOT full/Plus/Pro)
+- Weekly group coaching call (Mondays at 1pm ET)
+- Agency Brain Core included (NOT Plus/Pro at this price)
 - Access to The Mirror self-assessment
 - Call-scoring system access (~20 AI-scored calls per month)
 - Marco Polo video access to Justin directly (1:1 video coaching)
 - Standard Playbook gear (t-shirt, wristband, pen)
-- $299/month, no contract
+- $399/month, no contract
 
 ---
 
@@ -249,11 +249,11 @@ A few years ago I built a room called The Boardroom.
 
 It exists for one reason: Foundation-tier agency owners shouldn't have to climb out alone, and the Foundation-tier owners I knew were all making the same mistakes in private.
 
-It's $299/month. One 2-hour group coaching call with me each month — second Tuesday of every month. You get Core-level access to Agency Brain, the call-scoring system (about 20 calls scored per month), Marco Polo video access to me directly, and the gear that puts you on the team. Most members started where you are.
+It's $399/month. A group coaching call with me every week, Mondays at 1pm ET. Agency Brain Core is included. You also get the call-scoring system (about 20 calls scored per month), Marco Polo video access to me directly, and the gear that puts you on the team. Most members started where you are.
 
 It's not a magic pill. It's a room. The room makes the climb easier because you're not the only one doing it.
 
-If you want in: [join here](https://buy.stripe.com/aFa9AT4KOayO0hycG84Vy0l).
+If you want in: [join here](https://buy.stripe.com/cNi6oH2CGeP4aWcbC44Vy0z).
 
 If you want to talk first to make sure it's the right move: [book a 45-min Standard Fit call](https://AGENCYCOACHING.as.me/standardfit).
 
@@ -282,7 +282,7 @@ You have three reasonable next moves:
 
 **1. Book a 45-min Standard Fit call with me.** No pitch, no upsell on the call. We talk about what you actually saw and what the next 90 days could look like. [Book here](https://AGENCYCOACHING.as.me/standardfit).
 
-**2. Join The Boardroom.** $299/mo. Monthly group coaching call (2nd Tuesday). The room I built for this exact moment. [Join here](https://buy.stripe.com/aFa9AT4KOayO0hycG84Vy0l).
+**2. Join The Boardroom.** $399/mo. Weekly group coaching call, Mondays at 1pm ET. Agency Brain Core included. The room I built for this exact moment. [Join here](https://buy.stripe.com/cNi6oH2CGeP4aWcbC44Vy0z).
 
 **3. Do nothing.** Keep the PDF, run the morning huddle, take the assessment again in 90 days and see where you've moved on your own.
 
@@ -459,11 +459,11 @@ Why it works for Developing tier specifically:
 
 Developing-tier owners don't need to be told what to do. They mostly know. They need accountability that doesn't depend on their own willpower, and they need to be in a room with peers who'll call them out when they drift.
 
-That's what the Boardroom is. One 2-hour group coaching call with me each month — second Tuesday. Core-level access to Agency Brain. Marco Polo video access to me directly. Branded gear. Call scoring infrastructure (about 20 calls scored per month).
+That's what the Boardroom is. A group coaching call with me every week, Mondays at 1pm ET. Agency Brain Core included. Marco Polo video access to me directly. Branded gear. Call scoring infrastructure (about 20 calls scored per month).
 
-It's $299/month. No contract. Most members stay 12+ months because the rhythm of being in the room is what carries them when their own discipline wavers.
+It's $399/month. No contract. Most members stay 12+ months because the rhythm of being in the room is what carries them when their own discipline wavers.
 
-If you want in: [join here](https://buy.stripe.com/aFa9AT4KOayO0hycG84Vy0l).
+If you want in: [join here](https://buy.stripe.com/cNi6oH2CGeP4aWcbC44Vy0z).
 
 If you want to talk to me first about whether Boardroom or something more 1:1 (Directive) is the right fit: [book a 45-min Standard Fit call](https://AGENCYCOACHING.as.me/standardfit).
 
@@ -492,7 +492,7 @@ Doing it in a room is faster. The Boardroom is built for that exact reason.
 
 Three reasonable next moves:
 
-**1. Join the Boardroom.** $299/mo. Monthly group call. The room I built for Developing-tier owners. [Join here](https://buy.stripe.com/aFa9AT4KOayO0hycG84Vy0l).
+**1. Join the Boardroom.** $399/mo. Weekly group call, Mondays at 1pm ET. Agency Brain Core included. The room I built for Developing-tier owners. [Join here](https://buy.stripe.com/cNi6oH2CGeP4aWcbC44Vy0z).
 
 **2. Book a 45-min Standard Fit call** to talk through whether Boardroom or 1:1 Directive coaching makes more sense. [Book here](https://AGENCYCOACHING.as.me/standardfit).
 
@@ -677,11 +677,11 @@ If you'd rather talk first about whether 8-Week or Boardroom or 1:1 Directive co
 
 Your weakest pillar is {{weakest_pillar_name}}. That's broader than what 8-Week solves — it's an ongoing operational gap that needs sustained work, not an 8-week sprint.
 
-The Boardroom is built for that. Monthly 2-hour group coaching call with me — second Tuesday. Core-level access to Agency Brain. Marco Polo video access to me directly. Call scoring infrastructure. The room for Established-tier owners who need accountability + community + access without the price point of 1:1.
+The Boardroom is built for that. Weekly group coaching call with me, Mondays at 1pm ET. Agency Brain Core included. Marco Polo video access to me directly. Call scoring infrastructure. The room for Established-tier owners who need accountability + community + access without the price point of 1:1.
 
-$299/mo. No contract.
+$399/mo. No contract.
 
-[Join the Boardroom](https://buy.stripe.com/aFa9AT4KOayO0hycG84Vy0l)
+[Join the Boardroom](https://buy.stripe.com/cNi6oH2CGeP4aWcbC44Vy0z)
 
 If you want to talk first about whether Boardroom or something more 1:1 (Directive) is the right move: [book a 45-min Standard Fit call](https://AGENCYCOACHING.as.me/standardfit).
 

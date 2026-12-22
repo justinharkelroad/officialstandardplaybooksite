@@ -382,7 +382,7 @@ The "PICK YOUR PATH" section on the new homepage shows the canonical product ord
 
 | # | Program | Tier | Price | CTA |
 |---|---------|------|-------|-----|
-| 01 | The Boardroom | Membership | $299/mo | JOIN → |
+| 01 | The Boardroom | Membership | $399/mo | JOIN → |
 | 02 | 8 Week Experience | Managed Training | Apply | LEARN MORE |
 | 03 | 6 Week Producer Challenge | Team Sprint | $295/producer | START → |
 | 04 | The Directive | 1:1 Coaching | Application Only | APPLY → |
@@ -457,7 +457,7 @@ The handoff doc resolved most V2 questions. These remain open and matter for upc
 - ~~Body face~~ → Inter
 - ~~Exact hex values~~ → ink `#0A0A0B`, paper `#F4F2EE`, blue `#2080FF`, red `#C8102E`
 - ~~Polaroid frame dimensions~~ → ~14px padding, 22px bottom, 3-11° tilt, drop-shadow `0 30px 60px -20px rgba(0,0,0,0.45)`, snaps to 0° on hover
-- ~~Pricing accuracy~~ → AB Core $299, Plus $449, Pro $599 confirmed; Boardroom $299/mo confirmed
+- ~~Pricing accuracy~~ → AB Core $299, Plus $449, Pro $599 confirmed; Boardroom $399/mo with Core included confirmed
 - ~~Logo treatment~~ → SP word logo, paper bar with ink border, Facebook + LinkedIn icons in footer
 - ~~Patterns / motifs~~ → 10 recurring sections codified (BoldNav, Hero, Marquee bands, Bold list rows, Polaroid screenshots, Black band sections, Display numerals grid, Giant CTA section, Bold footer, Mobile sticky CTA)
 
