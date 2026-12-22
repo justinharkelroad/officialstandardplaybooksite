@@ -91,9 +91,9 @@ const ownerPrograms: ProgramRow[] = [
     num: '03',
     name: 'Momentum',
     tier: '1:1 Coaching + Agency Brain Pro',
-    price: '$2.5k/mo',
-    badge: '1 Seat Left',
-    badgeTone: 'scarce',
+    price: '$2.5k/mo · Waitlist',
+    badge: 'Waitlist Only',
+    badgeTone: 'muted',
     description: 'Directive-level work, twice the conversation. Problems get caught in two weeks, not four, and there\'s always a next call on the calendar.',
     details: [
       'Two 90-minute 1:1 coaching and implementation calls per month',
@@ -103,8 +103,8 @@ const ownerPrograms: ProgramRow[] = [
       'Telegram access',
       'Mirror Challenge free',
     ],
-    href: '/momentum',
-    cta: 'Apply →',
+    href: '/momentum?waitlist=1',
+    cta: 'Join the waitlist →',
   },
   {
     num: '04',
@@ -143,7 +143,7 @@ const ownerPrograms: ProgramRow[] = [
     price: '$1.5k/mo · Waitlist',
     badge: 'Waitlist Only',
     badgeTone: 'muted',
-    description: 'High-touch 1:1 implementation and pressure-tested accountability. Currently waitlist only. Want in now? Momentum is open.',
+    description: 'High-touch 1:1 implementation and pressure-tested accountability. Currently waitlist only. Momentum is waitlist only too.',
     details: [
       'Everything included in Boardroom +',
       'Monthly 2-hour private sessions with Justin',
