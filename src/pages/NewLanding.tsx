@@ -1,6 +1,5 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import DirectiveApplicationModal from '@/components/DirectiveApplicationModal';
-import BookingModal from '@/components/BookingModal';
 import StandardFitModal from '@/components/StandardFitModal';
 import { Check } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -391,9 +390,10 @@ const offerCards = [
       'Manager playbook + scripts',
       'Post-program strategy session',
     ],
-    price: '$4.5k or $625/week',
-    cta: 'Book a Strategy Call',
-    action: 'booking' as const,
+    price: '$4.5k or $625/week · Waitlist',
+    cta: 'Join the Waitlist',
+    href: '/sales-experience?waitlist=1',
+    action: 'link' as const,
   },
   {
     label: 'PRIVATE COACHING',
@@ -422,15 +422,7 @@ const offerCards = [
 const FlipCard = ({ card, onDirectiveClick }: { card: typeof offerCards[0]; onDirectiveClick: () => void }) => {
   const [flipped, setFlipped] = useState(false);
 
-  const ctaButton = card.action === 'booking' ? (
-    <BookingModal
-      trigger={
-        <button className="w-full text-center bg-white text-black font-bold text-sm sm:text-base py-3.5 rounded-full hover:bg-gray-200 transition-colors duration-200 active:scale-[0.98]">
-          {card.cta}
-        </button>
-      }
-    />
-  ) : card.action === 'directive' ? (
+  const ctaButton = card.action === 'directive' ? (
     <button
       onClick={(e) => { e.stopPropagation(); onDirectiveClick(); }}
       className="w-full text-center bg-white text-black font-bold text-sm sm:text-base py-3.5 rounded-full hover:bg-gray-200 transition-colors duration-200 active:scale-[0.98]"

@@ -29,7 +29,7 @@ const blue = '#2997FF';
 const HERO_VIDEO_SRC = '/video/team-standard-hero.mp4';
 const HERO_VIDEO_POSTER = '/video/team-standard-hero-poster.jpg';
 
-const CTA_MICROCOPY = 'A short call to see if your team is a fit. If it is not, I will tell you.';
+const CTA_MICROCOPY = 'Team Standard is full right now. Join the waitlist and I will reach out personally when a spot opens.';
 
 /* ── Reveal helper ─────────────────────────────────────── */
 const Reveal = ({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) => (
