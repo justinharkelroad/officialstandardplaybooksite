@@ -383,7 +383,7 @@ const StorySection = () => (
             </p>
             <p>
               We don't just teach theory; we share battle-tested strategies that have been proven in the marketplace. Our approach combines high-level strategic thinking with practical implementation support, including AI-powered tools like{' '}
-              <Link to="/callscoring" style={{ color: blue, textDecoration: 'underline', fontWeight: 600 }}>
+              <Link to="/#software" style={{ color: blue, textDecoration: 'underline', fontWeight: 600 }}>
                 call scoring
               </Link>{' '}
               and custom agent buildouts, all delivered within a community of peers who share your ambition and commitment to excellence.

@@ -122,14 +122,6 @@ export const seoConfig: Record<string, SEOConfig> = {
     canonical: 'https://standardplaybook.com/salesprocess',
     type: 'article',
   },
-  '/callscoring': {
-    title: 'Standard Call Scoring: AI-Powered Call Evaluation for Sales Teams | The Standard Playbook',
-    description: 'AI-powered call scoring that transforms sales coaching in minutes. Instant insights, consistent feedback, and accelerated team performance for insurance agencies. Included in every Agency Brain plan.',
-    keywords: ['call scoring', 'AI call analysis', 'sales coaching', 'call evaluation', 'sales training', 'call grading', 'insurance call scoring'],
-    ogImage: OG_IMAGE,
-    type: 'article',
-    structuredData: structuredDataByRoute['/callscoring'],
-  },
   '/calls': {
     title: 'The Standard Cadence | Recurring Calls',
     description: 'Register once for every recurring Standard Playbook session: Boardroom, AgencyBrain, AI, and your private working rooms.',

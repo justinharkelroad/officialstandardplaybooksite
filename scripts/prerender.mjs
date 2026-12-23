@@ -25,7 +25,6 @@ const ROUTES = [
   '/ascension',
   '/momentum',
   '/sales-experience',
-  '/callscoring',
   '/calls',
   // '/app' excluded: AppRedirect immediately navigates to external URL
   '/appinfo',

@@ -145,11 +145,6 @@ The program addresses common agency problems: inconsistent sales processes, lack
 
 ## Technology
 
-### Standard Call Scoring — AI-Powered Call Evaluation
-URL: https://standardplaybook.com/callscoring
-
-AI-powered call scoring that transforms sales coaching. Provides instant insights, consistent feedback, and accelerates team performance. Included in every Agency Brain plan: Core (20 AI-scored calls a month), Plus (50), and Pro (100). No longer sold as a standalone plan.
-
 ### Agency Brain
 URL: https://myagencybrain.com/info
 

@@ -28,7 +28,6 @@ const FunnelFitPrep = lazy(() => import("./pages/funnel/FitPrep"));
 const FunnelPrepVideo = lazy(() => import("./pages/funnel/PrepVideo"));
 const FunnelDiscoveryConfirm = lazy(() => import("./pages/funnel/DiscoveryConfirm"));
 const FunnelThanks = lazy(() => import("./pages/funnel/Thanks"));
-import CallScoring from "./pages/CallScoring";
 import Privacy from "./pages/Privacy";
 import DataDeletion from "./pages/DataDeletion";
 import Terms from "./pages/Terms";
@@ -109,7 +108,7 @@ const App = () => (
           <Route path="/8-week-apply" element={<BoldEightWeekApply />} />
           <Route path="/legacy-8-week-apply" element={<Navigate to="/8-week-apply" replace />} />
           <Route path="/formulaai" element={<Navigate to="/aiinstall" replace />} />
-          <Route path="/callscoring" element={<CallScoring />} />
+          <Route path="/callscoring" element={<Navigate to="/#software" replace />} />
           <Route path="/start" element={<FunnelStart />} />
           <Route path="/decision" element={<Suspense fallback={null}><DecisionQuiz /></Suspense>} />
           <Route path="/book" element={<Suspense fallback={null}><FunnelBook /></Suspense>} />
