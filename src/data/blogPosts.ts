@@ -35,7 +35,7 @@ Coaching isn't about motivation. It's about systems. The right coach helps you:
 
 ## Why Operators Coach Better Than Consultants
 
-There's a difference between someone who's read about running an agency and someone who's done it. At The Standard Playbook, our coaching comes from 20+ years of operating Allstate agencies, not from a textbook.
+There's a difference between someone who's read about running an agency and someone who's done it. At The Standard Playbook, our coaching comes from 20 years of operating Allstate agencies, not from a textbook.
 
 We've made the mistakes. We've found what works. And we've built programs specifically for agency owners who are ready to stop managing chaos and start running a system.
 
