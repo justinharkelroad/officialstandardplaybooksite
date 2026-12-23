@@ -1,6 +1,5 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import VideoPlayer from '@/components/VideoPlayer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -41,15 +40,6 @@ const WelcomeBoardroom = () => {
               THIS IS YOUR WELCOME PAGE
             </p>
             
-            {/* Welcome Video */}
-            <div className="aspect-video w-full mb-12 rounded-lg overflow-hidden border border-primary/20">
-              <VideoPlayer 
-                videoId="YOUR_WELCOME_VIDEO_ID"
-                title="Welcome to Boardroom"
-                className="w-full h-full"
-              />
-            </div>
-
             {/* CTA Buttons */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
               <Button 
@@ -72,17 +62,7 @@ const WelcomeBoardroom = () => {
       {/* The Standard App Section */}
       <section className="py-20 relative bg-dark">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
-            {/* Video Left */}
-            <div className="aspect-video w-full rounded-lg overflow-hidden border border-primary/20">
-              <VideoPlayer 
-                videoId="YOUR_STANDARD_APP_VIDEO_ID"
-                title="The Standard App Demo"
-                className="w-full h-full"
-              />
-            </div>
-
-            {/* Info Right */}
+          <div className="max-w-3xl mx-auto">
             <Card className="bg-dark-card border-primary/20">
               <CardContent className="p-8">
                 <h2 className="font-rajdhani font-bold text-3xl lg:text-4xl uppercase tracking-wide text-white mb-6">
@@ -118,18 +98,8 @@ const WelcomeBoardroom = () => {
       {/* Call Scoring Section */}
       <section className="py-20 relative bg-dark-card/50">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
-            {/* Video - appears first on mobile, second on desktop */}
-            <div className="aspect-video w-full rounded-lg overflow-hidden border border-primary/20 order-1 lg:order-2">
-              <VideoPlayer 
-                videoId="YOUR_CALL_SCORING_VIDEO_ID"
-                title="Call Scoring Demo"
-                className="w-full h-full"
-              />
-            </div>
-
-            {/* Info - appears second on mobile, first on desktop */}
-            <Card className="bg-dark-card border-primary/20 order-2 lg:order-1">
+          <div className="max-w-3xl mx-auto">
+            <Card className="bg-dark-card border-primary/20">
               <CardContent className="p-8">
                 <h2 className="font-rajdhani font-bold text-3xl lg:text-4xl uppercase tracking-wide text-white mb-6">
                   CALL SCORING
@@ -164,17 +134,7 @@ const WelcomeBoardroom = () => {
       {/* Agency Brain Section */}
       <section className="py-20 relative bg-dark">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
-            {/* Video Left */}
-            <div className="aspect-video w-full rounded-lg overflow-hidden border border-primary/20">
-              <VideoPlayer 
-                videoId="YOUR_AGENCY_BRAIN_VIDEO_ID"
-                title="Agency Brain Demo"
-                className="w-full h-full"
-              />
-            </div>
-
-            {/* Info Right */}
+          <div className="max-w-3xl mx-auto">
             <Card className="bg-dark-card border-primary/20">
               <CardContent className="p-8">
                 <h2 className="font-rajdhani font-bold text-3xl lg:text-4xl uppercase tracking-wide text-white mb-6">
@@ -210,18 +170,8 @@ const WelcomeBoardroom = () => {
       {/* 8 Week Sales Management Training Section */}
       <section className="py-20 relative bg-dark-card/50">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
-            {/* Video - appears first on mobile, second on desktop */}
-            <div className="aspect-video w-full rounded-lg overflow-hidden border border-primary/20 order-1 lg:order-2">
-              <VideoPlayer 
-                videoId="YOUR_8_WEEK_VIDEO_ID"
-                title="8 Week Sales Mgmt Training Demo"
-                className="w-full h-full"
-              />
-            </div>
-
-            {/* Info - appears second on mobile, first on desktop */}
-            <Card className="bg-dark-card border-primary/20 order-2 lg:order-1">
+          <div className="max-w-3xl mx-auto">
+            <Card className="bg-dark-card border-primary/20">
               <CardContent className="p-8">
                 <h2 className="font-rajdhani font-bold text-3xl lg:text-4xl uppercase tracking-wide text-white mb-6">
                   8 WEEK SALES MGMT TRAINING
@@ -256,17 +206,7 @@ const WelcomeBoardroom = () => {
       {/* Team Challenge Section */}
       <section className="py-20 relative bg-dark">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
-            {/* Video Left */}
-            <div className="aspect-video w-full rounded-lg overflow-hidden border border-primary/20">
-              <VideoPlayer 
-                videoId="YOUR_TEAM_CHALLENGE_VIDEO_ID"
-                title="Team Challenge Demo"
-                className="w-full h-full"
-              />
-            </div>
-
-            {/* Info Right */}
+          <div className="max-w-3xl mx-auto">
             <Card className="bg-dark-card border-primary/20">
               <CardContent className="p-8">
                 <h2 className="font-rajdhani font-bold text-3xl lg:text-4xl uppercase tracking-wide text-white mb-6">
