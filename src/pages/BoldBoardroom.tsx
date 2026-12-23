@@ -3105,7 +3105,7 @@ const faq = [
   },
   {
     q: 'What is "The Mirror" and the 8-Week Mirror Challenge?',
-    a: 'You get three connected Mirror systems: (1) The Weekly Mirror inside your Boardroom tab, tracking your Dominoes Kept ratio, feeling average, and Core Four lane balance across your last 8 loops; (2) The 160-Point Agency Mirror diagnostic across 5 Pillars and 32 subcategories; and (3) The Boardroom-exclusive 8-Week / 32-Day Mirror Challenge, which paces you through 4 agency fundamentals per week inside a private managed Telegram room.',
+    a: 'You get three connected Mirror systems: (1) The Weekly Mirror inside your Boardroom tab, tracking your Dominoes Kept ratio, feeling average, and Core Four lane balance across your last 8 loops; (2) The 160-Point Agency Mirror diagnostic across 5 Pillars and 32 subcategories; and (3) The 8-Week / 32-Day Mirror Challenge, free with your membership, which paces you through 4 agency fundamentals per week inside a private managed Telegram room.',
   },
   {
     q: 'Is the full $299/month Agency Brain Core platform really included?',

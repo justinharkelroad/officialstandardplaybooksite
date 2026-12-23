@@ -111,7 +111,7 @@ const HeroSection = ({ onBookCall }: { onBookCall: () => void }) => (
           fontFamily: body, fontSize: 12, fontWeight: 600, letterSpacing: '0.18em',
           color: ink, textTransform: 'uppercase', marginBottom: 24,
         }}>
-          8-Week Sales Management Experience · Application
+          8-Week Sales Management Experience · Waitlist
         </p>
       </Reveal>
 
@@ -886,7 +886,7 @@ const GuaranteeSection = () => (
 const faqs = [
   { q: 'How much time per week does this take?', a: "The owner or sales manager commits about 2 hours per week: one 45-minute coaching call, plus time reviewing your team's graded calls, walking through the week's processes, and making sure the training content is being adhered to." },
   { q: 'Do I run the 1:1 calls or does my sales manager?', a: 'Either one. You pick who needs the coaching more, the owner or the manager. Many agencies do both and split the weekly call.' },
-  { q: "What if I don't have a sales manager yet?", a: 'Then this will help you hire one correctly and install the system before you promote someone. I can tell you on the strategy call if the 8-Week is the right fit for where you are, or if something else makes more sense first.' },
+  { q: "What if I don't have a sales manager yet?", a: 'Then this will help you hire one correctly and install the system before you promote someone. The 8-Week is waitlist only right now, so tell me where you are when you join the waitlist. I can tell you if it is the right fit, or if something else makes more sense first.' },
   { q: 'What size agency does this work for?', a: 'Anywhere from 2-person agencies to 20+ person operations. Bigger teams tend to get more leverage from the weekly accountability rhythm because there are more producers to grade and more pressure points to work on.' },
   { q: 'What if my sales manager quits halfway through?', a: 'You keep every document, every process, every training. The system lives inside your agency, not inside one person. If they quit, you onboard the next person onto a process that already exists.' },
   { q: 'Does this work for State Farm, Farmers, or independent agencies, or just Allstate?', a: "The sales process, accountability framework, and consequence ladder work across any captive or independent. The training examples lean Allstate because that's where I spent 20 years, but the mechanics are the same across carriers. Most of my current clients are Allstate; I'm also actively coaching Farmers and State Farm owners." },

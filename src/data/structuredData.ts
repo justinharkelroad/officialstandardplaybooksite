@@ -140,7 +140,7 @@ export const structuredDataByRoute: Record<string, object[]> = {
       },
       {
         question: "What is The Mirror and the 8-Week Mirror Challenge?",
-        answer: "Members get three connected Mirror systems: the Weekly Mirror tracking your last 8 Domino loops, the 160-Point Agency Mirror across 5 Pillars and 32 subcategories, and the Boardroom-exclusive 8-Week / 32-Day Mirror Challenge delivered via a private managed Telegram room.",
+        answer: "Members get three connected Mirror systems: the Weekly Mirror tracking your last 8 Domino loops, the 160-Point Agency Mirror across 5 Pillars and 32 subcategories, and the 8-Week / 32-Day Mirror Challenge, free with membership and delivered via a private managed Telegram room.",
       },
       {
         question: "Is the full $299/month Agency Brain Core platform really included?",
