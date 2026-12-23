@@ -664,7 +664,7 @@ const WhyMe = () => (
           {[
             ['20 years', 'In insurance'],
             ['$3.6M', 'Agency exit in 2019'],
-            ['234', 'Coaching sessions analyzed'],
+            ['1500+', 'Coaching sessions analyzed'],
           ].map(([value, label], i) => (
             <div key={value} style={{ padding: '12px 0' }} className={i === 0 ? '' : 'sm:pl-8'}>
               <p style={{ fontFamily: display, fontSize: 'clamp(42px, 5vw, 68px)', lineHeight: 0.9, color: blue, textTransform: 'uppercase', margin: 0 }}>{value}</p>
