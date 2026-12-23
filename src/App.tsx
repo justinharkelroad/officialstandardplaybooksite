@@ -34,8 +34,6 @@ import Terms from "./pages/Terms";
 import ThankYou from "./pages/ThankYou";
 import Links from "./pages/Links";
 import BoldMomentum from "./pages/BoldMomentum";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 import WelcomeToCoaching from "./pages/WelcomeToCoaching";
 import WelcomeBoardroom from "./pages/WelcomeBoardroom";
@@ -140,8 +138,7 @@ const App = () => (
           <Route path="/websites" element={<Websites />} />
           <Route path="/training" element={<BoldTraining />} />
           <Route path="/legacy-training" element={<Navigate to="/training" replace />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/blog/*" element={<Navigate to="/" replace />} />
           <Route path="/salesprocess" element={<SalesProcess />} />
           <Route path="/calls" element={<Calls />} />
           <Route path="/zoom" element={<ZoomRedirect />} />

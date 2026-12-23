@@ -38,8 +38,6 @@ const ROUTES = [
   '/privacy',
   '/terms',
   '/formulaai',
-  '/blog',
-  '/blog/why-insurance-agency-owners-need-coaching',
 ];
 
 // MIME types for the static file server

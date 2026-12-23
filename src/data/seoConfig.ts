@@ -195,14 +195,6 @@ export const seoConfig: Record<string, SEOConfig> = {
     type: 'article',
     noindex: true,
   },
-  '/blog': {
-    title: 'Blog | The Standard Playbook - Insurance Agency Insights',
-    description: 'Insights, strategies, and coaching wisdom for insurance agency owners. From The Standard Playbook team.',
-    keywords: ['insurance agency blog', 'agency coaching insights', 'insurance business tips', 'agency growth strategies'],
-    ogImage: OG_IMAGE,
-    type: 'website',
-    structuredData: structuredDataByRoute['/blog'],
-  },
   // The previous homepage, kept reachable but out of search (Justin, 2026-11-14).
   '/bold': {
     title: 'The Standard Playbook (classic homepage)',

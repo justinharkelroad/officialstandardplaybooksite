@@ -217,8 +217,4 @@ export const structuredDataByRoute: Record<string, object[]> = {
   '/terms': [
     breadcrumb("Terms of Service", "/terms"),
   ],
-
-  '/blog': [
-    breadcrumb("Blog", "/blog"),
-  ],
 };
