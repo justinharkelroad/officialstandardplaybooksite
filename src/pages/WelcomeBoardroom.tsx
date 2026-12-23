@@ -69,7 +69,6 @@ const WelcomeBoardroom = () => {
                   THE STANDARD APP
                 </h2>
                 <div className="space-y-4 text-gray-300">
-                  <p className="font-semibold text-white mb-4">INFORMATION BOX</p>
                   <ul className="space-y-3">
                     <li className="flex items-start">
                       <span className="text-primary mr-2">•</span>
@@ -105,7 +104,6 @@ const WelcomeBoardroom = () => {
                   CALL SCORING
                 </h2>
                 <div className="space-y-4 text-gray-300">
-                  <p className="font-semibold text-white mb-4">INFORMATION BOX</p>
                   <ul className="space-y-3">
                     <li className="flex items-start">
                       <span className="text-primary mr-2">•</span>
@@ -141,7 +139,6 @@ const WelcomeBoardroom = () => {
                   AGENCY BRAIN
                 </h2>
                 <div className="space-y-4 text-gray-300">
-                  <p className="font-semibold text-white mb-4">INFORMATION BOX</p>
                   <ul className="space-y-3">
                     <li className="flex items-start">
                       <span className="text-primary mr-2">•</span>
@@ -177,7 +174,6 @@ const WelcomeBoardroom = () => {
                   8 WEEK SALES MGMT TRAINING
                 </h2>
                 <div className="space-y-4 text-gray-300">
-                  <p className="font-semibold text-white mb-4">INFORMATION BOX</p>
                   <ul className="space-y-3">
                     <li className="flex items-start">
                       <span className="text-primary mr-2">•</span>
@@ -213,7 +209,6 @@ const WelcomeBoardroom = () => {
                   TEAM CHALLENGE
                 </h2>
                 <div className="space-y-4 text-gray-300">
-                  <p className="font-semibold text-white mb-4">INFORMATION BOX</p>
                   <ul className="space-y-3">
                     <li className="flex items-start">
                       <span className="text-primary mr-2">•</span>
