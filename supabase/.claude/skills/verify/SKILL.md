@@ -38,7 +38,7 @@ supabase test db --local
 
 For a new rule or policy, add a test in `supabase/tests/database/`, and watch it fail without your migration.
 
-**Known blocker, seen 2026-12-24:** `supabase migration up --local` stops with `relation "ai_install_portal_access" already exists`. `20260828102105_…` creates the same table as `20260828090910_ai_install_portal.sql`. Later migrations, including funnel tracking and eight-week purchases, are therefore missing locally. Do not edit or skip an applied migration to get past it. Report later tables as not checked.
+`20260828102105_…` is an empty migration on purpose: it was a duplicate of `20260828090910_ai_install_portal.sql`. Leave the file in place, because databases may have recorded its number.
 
 ## After Justin deploys it
 
