@@ -61,7 +61,7 @@ const WelcomeToCoaching = () => (
     ))}
     <WelcomeLinks
       links={[
-        { label: 'Access My Zoom Room', href: 'https://createthestandard.com/zoom' },
+        { label: 'Access My Zoom Room', href: 'https://standardplaybook.com/zoom' },
         { label: 'Connect on Social', href: 'https://www.facebook.com/justin.ncorinaharkelroad' },
       ]}
     />
