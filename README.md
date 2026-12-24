@@ -102,6 +102,9 @@ repo because `public/_redirects` cannot match on domain.
 renewing its certificate. Keep the www DNS record proxied and www attached to the
 Pages project.
 
+`/robots.txt` still answers on www because Cloudflare's managed robots.txt handles it before
+the redirect. Every other file redirects.
+
 Check it with `bash scripts/check-www-redirect.sh`.
 
 Because the build command is `build:pages`, every deploy runs `scripts/og-stamp.mjs`.
