@@ -77,7 +77,7 @@ Expected local differences:
 
 - `/api/call-schedule` returns 503, because the Zoom credentials exist only in Cloudflare. `/calls` therefore fails locally; check it live.
 - The chat and `/justinandcorina` appear only on the real domain.
-- The `www` rule in `_redirects` is ignored both locally and live. On 2026-12-24 `www.standardplaybook.com` served its own copy of the site, so always check the address without `www`.
+- The redirect from `www` runs only on the live site. It is a Cloudflare dashboard rule, not a line in `_redirects`. Check it with `bash scripts/check-www-redirect.sh`; for everything else, use the address without `www`.
 
 ## 4. Prove the checks can fail
 
