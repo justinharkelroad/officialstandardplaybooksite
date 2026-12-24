@@ -1,5 +1,5 @@
-# www to non-www redirect
-https://www.standardplaybook.com/* https://standardplaybook.com/:splat 301
+# www to non-www is a Cloudflare dashboard rule: this file cannot match on domain.
+# See "www redirect" in README.md.
 
 # Producer challenge retired pending revamp (temporary, so the URL can be reused)
 /the-challenge / 302

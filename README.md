@@ -82,6 +82,28 @@ Config confirmed in the Cloudflare dashboard 2026-07-26:
 Domains: `standardplaybook.com`, `www.standardplaybook.com`,
 `officialstandardplaybooksite.pages.dev`.
 
+### www redirect
+
+`www.standardplaybook.com` is sent to `standardplaybook.com` by a Redirect Rule in the
+Cloudflare dashboard (the `standardplaybook.com` domain, then Rules). It is not in this
+repo because `public/_redirects` cannot match on domain.
+
+| Setting | Value |
+|---|---|
+| Rule name | `www to non-www` |
+| Match | Custom filter expression |
+| Expression | `(http.host eq "www.standardplaybook.com" and not starts_with(http.request.uri.path, "/.well-known/"))` |
+| Redirect type | Dynamic |
+| Target expression | `concat("https://standardplaybook.com", http.request.uri.path)` |
+| Status code | 301 |
+| Preserve query string | On |
+
+`/.well-known/` is left out so Cloudflare can keep validating the www domain and
+renewing its certificate. Keep the www DNS record proxied and www attached to the
+Pages project.
+
+Check it with `bash scripts/check-www-redirect.sh`.
+
 Because the build command is `build:pages`, every deploy runs `scripts/og-stamp.mjs`.
 Per-route OG and meta tags come from `scripts/og-routes.json`, which is a SEPARATE
 source from `src/data/seoConfig.ts` and from the page components. Changing page copy
